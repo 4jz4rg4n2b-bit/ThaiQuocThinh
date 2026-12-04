@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NH3 LAB – Thí nghiệm ảo Nitrogen và Ammonia · Hóa học 11</title>
-<meta name="description" content="NH₃ LAB: 6 thí nghiệm ảo về Nitrogen, Ammonia và muối ammonium (Hóa học 11, Chương 2) – dự đoán, quan sát vĩ mô và vi mô trong cùng một khung, tự thao tác với dụng cụ, phiếu học tập.">
+<title>N–S LAB – Thí nghiệm ảo Nitrogen và Sulfur · Hóa học 11</title>
+<meta name="description" content="N–S LAB: 17 thí nghiệm ảo của Chương 2. Nitrogen và sulfur (Hóa học 11) – dự đoán, quan sát vĩ mô và vi mô trong cùng một khung, tự thao tác với dụng cụ, phiếu học tập.">
 <style>
 :root {
   --bg: #f3f6fa; --card: #ffffff; --ink: #1d2b3a; --muted: #5b6e82; --line: #d7e0ea;
@@ -685,19 +685,19 @@ body.present .eqbox { font-size: 26px; }
 
 .mx-card.compact { left: 6px !important; right: 6px !important; max-width: none; max-height: 58%; font-size: 12px; padding: 5px 26px 5px 8px; } .mx-card.compact .mx-more { font-size: 11px; opacity: .7; }
 
-/* ---------- NH₃ LAB: nhận diện riêng (nitrogen – xanh lam, ammonia – xanh ngọc) ---------- */
-.top { background: linear-gradient(135deg, #0c3560, #1b66a8 56%, #0f8f9c); }
-.logo { font-size: 16px; font-weight: 800; letter-spacing: .01em; background: rgba(255,255,255,.2); box-shadow: inset 0 -3px 0 #4fd1dd; }
+/* ---------- N–S LAB: nhận diện riêng (nitrogen – xanh lam, sulfur – vàng) ---------- */
+.top { background: linear-gradient(135deg, #0c3560, #1b66a8 58%, #8a6700); }
+.logo { font-size: 17px; font-weight: 800; letter-spacing: .02em; background: rgba(255,255,255,.2); box-shadow: inset 0 -3px 0 #f2c230; }
 .top h1 { letter-spacing: .08em; }
-.lib-lesson-box { margin: 10px 0; border: 1px solid var(--line); border-left: 5px solid #17a2b3; border-radius: var(--radius); background: var(--card); padding: 4px 12px 12px; }
+.lib-lesson-box { margin: 10px 0; border: 1px solid var(--line); border-left: 5px solid #d4a514; border-radius: var(--radius); background: var(--card); padding: 4px 12px 12px; }
 .lib-lesson-box > summary { cursor: pointer; padding: 8px 0; font-size: 17px; list-style-position: inside; }
 .lib-lesson-box > summary b { color: var(--brand); }
 .lib-lesson-box .exp-grid { margin-top: 4px; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .lib-lesson-box { border-left-color: #4fd1dd; }
+  :root:not([data-theme="light"]) .lib-lesson-box { border-left-color: #e0b52a; }
 }
 
-/* NH₃ LAB – khung vi mô trong “Tự thao tác”: khi khung hình quá thấp (điện thoại…) thì gắn xuống dưới khung hình thay vì nổi đè lên giá hóa chất */
+/* N–S LAB – khung vi mô trong “Tự thao tác”: khi khung hình quá thấp (điện thoại…) thì gắn xuống dưới khung hình thay vì nổi đè lên giá hóa chất */
 .micro-inset.docked { position: static; width: auto !important; max-width: 380px; margin: 8px auto 0; box-shadow: none; }
 .micro-inset.docked .mi-head { cursor: default; }
 .micro-inset.docked .mi-btn[aria-label^="Đổi cỡ"] { display: none; }
@@ -708,14 +708,14 @@ body.present .eqbox { font-size: 26px; }
 <a class="skip" href="#main">Bỏ qua điều hướng</a>
 <header class="top">
   <div class="brand">
-    <div class="logo" aria-hidden="true">NH₃</div>
+    <div class="logo" aria-hidden="true">N·S</div>
     <div>
-      <h1>NH₃ LAB</h1>
-      <p class="sub">Thí nghiệm ảo Nitrogen và Ammonia · Hóa học 11, Chương 2 – 6 thí nghiệm: dự đoán, vĩ mô + vi mô, tự thao tác</p>
+      <h1>N–S LAB</h1>
+      <p class="sub">Thí nghiệm ảo Nitrogen và Sulfur · Hóa học 11, Chương 2 – 17 thí nghiệm: dự đoán, vĩ mô + vi mô, tự thao tác</p>
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="Các phần của website">
-    <button role="tab" class="tab-btn" data-tab="library" aria-selected="true">🧪 Thí nghiệm</button>
+    <button role="tab" class="tab-btn" data-tab="library" aria-selected="true">🧪 Thí nghiệm Chương 2</button>
     <button role="tab" class="tab-btn" data-tab="apparatus" aria-selected="false">🔬 Dụng cụ</button>
     <button role="tab" class="tab-btn" data-tab="progress" aria-selected="false">📊 Tiến độ</button>
     <button role="tab" class="tab-btn" data-tab="teacher" aria-selected="false">🎓 Dành cho giáo viên</button>
@@ -5988,12 +5988,7 @@ body.present .eqbox { font-size: 26px; }
       var g = gate(a); if (g) return g;
       if (CONT[a.op]) return info('Thao tác này cần giữ nút (rót/sục/đun).');
       var op = a.op, chem = a.chem || null, v = a.v || 0, m = match(op, chem, v);
-      if (!m.step) {
-        /* NH₃ LAB: bước “nhỏ n–m giọt / xúc n–m thìa” hoàn thành khi đạt n nhưng đề cho phép tới m: thêm giọt/thìa trong khoảng cho phép KHÔNG bị tính lỗi (chỉ vượt quá m mới là dư) */
-        var more = (op === 'drop' || op === 'spoon') ? steps.filter(function (t) { return t.done && !t.auto && t.op === op && (t.chem || null) === chem && (t.v === v || (t.vs && t.vs.indexOf(v) >= 0)) && t.acc + (a.n || 1) <= t.max + 1e-9 && steps.every(function (u) { return u.idx <= t.idx || (u.acc === 0 && !u.done); }); })[0] : null;
-        if (more) { var tc0 = toolCheck(more); if (tc0) return tc0; more.acc += (a.n || 1); return good('Đã thực hiện ' + more.acc + '/' + more.max + (op === 'drop' ? ' giọt' : ' thìa') + ' – vẫn trong khoảng cho phép (' + more.min + '–' + more.max + ').', more, false); }
-        var w = why(op, chem, v, m); return err(w.msg, w.safety);
-      }
+      if (!m.step) { var w = why(op, chem, v, m); return err(w.msg, w.safety); }
       var s = m.step, tc = toolCheck(s); if (tc) return tc;
       s.acc += (a.n || 1);
       if (s.acc >= s.min) { return complete(s); }
@@ -10542,7 +10537,7 @@ body.present .eqbox { font-size: 26px; }
 
   SV.build = function (opts) {
     opts = opts || {};
-    var PRESETS = (CL.site && CL.site.presets) || PRESETS_ALL;   // NH₃ LAB: bài “Thử nhanh” riêng (khai báo trong site-config.js)
+    var PRESETS = (CL.site && CL.site.presets) || PRESETS_ALL;   // N–S LAB: bài “Thử nhanh” riêng của Chương 2 (khai báo trong site-config.js)
     var V = [], sel = 0, amount = 1, chem = null, hist = [], logN = 0, gasUntil = [0, 0, 0], timers = [], raf = 0, last = 0, tickT = 0, poll = 0, pourSess = {}, pd = null, ghost = null, destroyed = false, show3D = opts.start3d !== false;
     for (var i = 0; i < N; i++) V.push(SB.newVessel());
     var vn = function (i) { return 'Ống ' + (i + 1); };
@@ -10849,8 +10844,8 @@ body.present .eqbox { font-size: 26px; }
 
 </script>
 <script>
-/* site-config.js – CẤU HÌNH WEBSITE RIÊNG “NH₃ LAB” (Hóa học 11 · Chương 2. Nitrogen và sulfur – chỉ Bài học 1 “Nitrogen” và Bài học 2 “Ammonia – Muối ammonium”).
-   Website này dùng lại dữ liệu và mô-đun của N–S LAB / CHEMISTRY LAB, nhưng CHỈ GIỮ các thí nghiệm của hai bài học này.
+/* site-config.js – CẤU HÌNH WEBSITE RIÊNG “N–S LAB” (Hóa học 11 · Chương 2. Nitrogen và sulfur).
+   Website này dùng lại toàn bộ dữ liệu và mô-đun của CHEMISTRY LAB, nhưng CHỈ GIỮ các thí nghiệm của chương này.
    Cách làm: nạp sau khi mọi dữ liệu đã đăng ký và TRƯỚC library-view.js, rồi lọc “tại chỗ” CL.library (mảng được các màn hình giữ tham chiếu),
    đồng thời xóa cảnh – quy trình – cảnh vi mô riêng của các mã ngoài chương để không còn gì “lọt” sang. Dữ liệu gốc không bị sửa. */
 (function (root) {
@@ -10858,27 +10853,32 @@ body.present .eqbox { font-size: 26px; }
   var CL = root.CL = root.CL || {};
 
   var SITE = CL.site = {
-    id: 'nh3-lab',
-    name: 'NH₃ LAB',
-    full: 'NH₃ LAB – Thí nghiệm ảo Nitrogen và Ammonia',
-    tagline: 'Thí nghiệm ảo Nitrogen, Ammonia và muối ammonium · Hóa học 11, Chương 2',
+    id: 'ns-lab',
+    name: 'N–S LAB',
+    full: 'N–S LAB – Thí nghiệm ảo Nitrogen và Sulfur',
+    tagline: 'Thí nghiệm ảo Nitrogen và Sulfur · Hóa học 11, Chương 2',
     grade: 11,
     chapter: 'Chương 2. Nitrogen và sulfur',
-    /* 2 bài học được giữ lại (tên khớp trường lesson trong dữ liệu; số thứ tự hiển thị là thứ tự trong chương, không phải số bài in trong SGK) */
-    lessons: ['Nitrogen', 'Ammonia – Muối ammonium'],
-    /* bài “Thử nhanh” của tab Khám phá tự do – chạy bằng chính mô hình sandbox (dung dịch nước loãng), chọn theo 2 bài được giữ lại */
+    /* 5 bài học của chương theo thứ tự trong chương (tên khớp trường lesson trong dữ liệu; số thứ tự hiển thị là thứ tự trong chương, không phải số bài in trong SGK) */
+    lessons: ['Nitrogen', 'Ammonia – Muối ammonium', 'Một số hợp chất của nitrogen với oxygen', 'Sulfur và sulfur dioxide', 'Sulfuric acid và muối sulfate'],
+    /* bài “Thử nhanh” của tab Khám phá tự do – chạy bằng chính mô hình sandbox (dung dịch nước loãng), chọn theo 5 bài của chương */
     presets: [
       { n: 'NH₄⁺ + OH⁻ → NH₃↑ (đun nhẹ)', d: 'Muối ammonium + kiềm, đun nhẹ: NH₄⁺ + OH⁻ → NH₃↑ + H₂O. Khí NH₃ mùi khai, làm xanh quỳ tím ẩm – cách nhận biết ion NH₄⁺.', s: [[0, 'NH4Cl', 1], [0, 'NaOH', 1], [0, '@heat']] },
       { n: 'NH₃ trong nước làm phenolphtalein hồng', d: 'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻: dung dịch ammonia là bazơ yếu nên phenolphtalein hóa hồng.', s: [[0, 'NH3', 1], [0, '@phenol']] },
       { n: 'NH₃ + HCl → NH₄⁺ (muối ammonium)', d: 'NH₃ nhận H⁺ của acid tạo ion NH₄⁺: NH₃ + HCl → NH₄Cl.', s: [[0, 'NH3', 1], [0, 'HCl', 1]] },
-      { n: 'Cu(OH)₂ tan trong NH₃ dư', d: 'NH₃ ít: kết tủa xanh Cu(OH)₂; NH₃ dư: tạo phức xanh thẫm [Cu(NH₃)₄]²⁺ (NH₃ còn là phối tử).', s: [[1, 'CuSO4', 1], [1, 'NH3', 2], [1, 'NH3', 3]] }
+      { n: 'Cu(OH)₂ tan trong NH₃ dư', d: 'NH₃ ít: kết tủa xanh Cu(OH)₂; NH₃ dư: tạo phức xanh thẫm [Cu(NH₃)₄]²⁺ (NH₃ còn là phối tử).', s: [[1, 'CuSO4', 1], [1, 'NH3', 2], [1, 'NH3', 3]] },
+      { n: 'Cu + HNO₃ → NO↑ (khí hóa nâu ngoài không khí)', d: '3Cu + 8H⁺ + 2NO₃⁻ → 3Cu²⁺ + 2NO↑ + 4H₂O (mô hình HNO₃ loãng): dung dịch xanh lam của Cu²⁺; khí NO không màu, gặp O₂ hóa nâu đỏ (NO₂). Chỉ làm ảo.', s: [[0, 'HNO3', 2], [0, 'Cu', 1]] },
+      { n: 'Na₂SO₃ + HCl → SO₂↑', d: 'SO₃²⁻ + 2H⁺ → SO₂↑ + H₂O: khí SO₂ mùi hắc, độc, tan nhiều trong nước. Chỉ quan sát trong mô phỏng.', s: [[0, 'Na2SO3', 1], [0, 'HCl', 2]] },
+      { n: 'Zn và Cu với H₂SO₄ loãng', d: 'Zn đứng trước H nên đẩy H₂: Zn + 2H⁺ → Zn²⁺ + H₂↑. Cu đứng sau H nên KHÔNG phản ứng với H₂SO₄ loãng (chỉ H₂SO₄ đặc, nóng mới oxi hóa Cu – xem thí nghiệm HH11-NS-013).', s: [[0, 'H2SO4', 2], [0, 'Zn', 1], [1, 'H2SO4', 2], [1, 'Cu', 1]] },
+      { n: 'Nhận biết SO₄²⁻: BaCl₂ + Na₂SO₄, thêm HCl', d: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓ trắng; thêm HCl kết tủa vẫn không tan – dấu hiệu nhận biết ion sulfate.', s: [[0, 'BaCl2', 1], [0, 'Na2SO4', 1], [0, 'HCl', 2]] },
+      { n: 'Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + H₂O', d: 'Vừa trung hòa vừa tạo kết tủa: Ba²⁺ + 2OH⁻ + 2H⁺ + SO₄²⁻ → BaSO₄↓ + 2H₂O.', s: [[0, 'Ba(OH)2', 1], [0, 'H2SO4', 1]] }
     ],
     codes: [],
     pruned: { library: 0, scenes: 0, procs: 0, extra: 0 }
   };
 
   var lib = CL.library || [];
-  var keep = lib.filter(function (it) { return String(it.grade) === String(SITE.grade) && it.chapter === SITE.chapter && SITE.lessons.indexOf(it.lesson) >= 0; });
+  var keep = lib.filter(function (it) { return String(it.grade) === String(SITE.grade) && it.chapter === SITE.chapter; });
   var seen = {}; keep.forEach(function (it) { seen[it.code] = 1; SITE.codes.push(it.code); });
 
   /* 1) lọc tại chỗ mảng thư viện (các màn hình giữ chính mảng này) */
@@ -10899,7 +10899,7 @@ body.present .eqbox { font-size: 26px; }
 
 </script>
 <script>
-/* library-view.js – GIAO DIỆN DANH SÁCH THÍ NGHIỆM (NH₃ LAB, Hóa học 11: Nitrogen, Ammonia và muối ammonium): tìm kiếm/lọc, danh sách theo 2 bài học → thí nghiệm,
+/* library-view.js – GIAO DIỆN DANH SÁCH THÍ NGHIỆM (N–S LAB, Chương 2. Nitrogen và sulfur): tìm kiếm/lọc, danh sách theo 5 bài học → thí nghiệm,
    hồ sơ từng thí nghiệm, quy trình 5 bước (Dự đoán – Quan sát – Giải thích – Kết nối – Vận dụng),
    mô hình số hạt theo hệ số cân bằng, phiếu học tập (Word/PDF). Logic ở library.js; dữ liệu ở data-library.js.
    AN TOÀN: mọi thí nghiệm có “Xem sẵn” và “Tự thao tác” (v4.5). Mức 3–4 chỉ làm ẢO (khung “CHỈ LÀM ẢO – KHÔNG LÀM THẬT”); lượng chất luôn chỉ định tính (không khối lượng, nồng độ, nhiệt độ, thời gian). */
@@ -10953,7 +10953,7 @@ body.present .eqbox { font-size: 26px; }
       var lvPresent = L.uniq(LIST, 'level').map(Number).sort();   // chỉ hiện các mức có trong chương
       segButtons(levelBtns, [['', 'Mọi mức']].concat(lvPresent.map(function (l) { return [String(l), 'Mức ' + l]; })), 'level');
       segButtons(kindBtns, [['', 'Tất cả loại'], ['teach', 'Thí nghiệm dạy học (làm được ở trường)'], ['hazard', 'Phản ứng nguy hiểm / khó (chỉ làm ảo)']], 'kind');
-      fillSelect(selLesson, 'Cả ' + SITE.lessons.length + ' bài học', lessonsPresent(LIST), filt.lesson, function (l) { return lessonNo(l) + l; });
+      fillSelect(selLesson, 'Cả 5 bài học của chương', lessonsPresent(LIST), filt.lesson, function (l) { return lessonNo(l) + l; });
       fillSelect(selCat, 'Mọi loại phản ứng', L.uniq(LIST, L.category).sort(), filt.category);
       renderResults();
     }
@@ -10982,8 +10982,8 @@ body.present .eqbox { font-size: 26px; }
     var lvlLegend = h('div', { class: 'lvl-legend' });
     [1, 2, 3, 4].filter(function (l) { return LIST.some(function (it) { return it.level === l; }); }).forEach(function (l) { lvlLegend.appendChild(h('div', { class: 'lvl-row' }, levelBadge(l), h('span', { class: 'muted', text: ' ' + L.LEVELS[l].vi }))); });
     listView.appendChild(h('div', { class: 'card' },
-      h('h2', { text: 'Thí nghiệm ảo – Nitrogen, Ammonia và muối ammonium (Hóa học 11)' }),
-      h('p', { class: 'muted', html: 'Gồm <b>' + LIST.length + ' thí nghiệm</b> của <b>' + SITE.lessons.length + ' bài học</b> của Chương 2. Nitrogen và sulfur: ' + SITE.lessons.join(' · ') + '. Mỗi thí nghiệm đi theo <b>5 bước: Dự đoán → Quan sát → Giải thích → Kết nối → Vận dụng</b>; ở bước Quan sát, em xem <b>vĩ mô và vi mô trong cùng một khung</b>, xem hạt chuyển động và tự <b>thao tác với dụng cụ, hóa chất</b>.' }),
+      h('h2', { text: 'Thí nghiệm ảo – Chương 2. Nitrogen và sulfur (Hóa học 11)' }),
+      h('p', { class: 'muted', html: 'Gồm <b>' + LIST.length + ' thí nghiệm</b> của <b>5 bài học</b>: Nitrogen · Ammonia – Muối ammonium · Một số hợp chất của nitrogen với oxygen · Sulfur và sulfur dioxide · Sulfuric acid và muối sulfate. Mỗi thí nghiệm đi theo <b>5 bước: Dự đoán → Quan sát → Giải thích → Kết nối → Vận dụng</b>; ở bước Quan sát, em xem <b>vĩ mô và vi mô trong cùng một khung</b>, xem hạt chuyển động và tự <b>thao tác với dụng cụ, hóa chất</b>.' }),
       h('details', { class: 'howto' }, h('summary', { text: 'An toàn và cách phân loại mức nguy hiểm' }),
         h('p', { class: 'muted', html: 'Có hai loại: <b>thí nghiệm dạy học</b> (mức 2, làm được ở trường khi có giáo viên hướng dẫn) và <b>phản ứng nguy hiểm hoặc khó thực hiện</b> (độc, ăn mòn, oxi hóa mạnh…): em vừa <b>xem sẵn</b> vừa <b>tự thao tác nhưng chỉ trong mô phỏng</b> (<b>CHỈ LÀM ẢO – KHÔNG LÀM THẬT</b>), không tự thực hiện ngoài đời. Mức nguy hiểm là <b>phân loại nội bộ của tài liệu, không phải chứng nhận an toàn</b>; nhãn GHS chỉ là gợi ý, cần đối chiếu SDS đáng tin cậy. Tên bài và nội dung cần đối chiếu SGK bản in.' })),
       h('div', { class: 'lib-filters' }, inSearch, h('div', { class: 'lib-row' }, levelBtns), h('div', { class: 'lib-row' }, kindBtns), h('div', { class: 'lib-row' }, selLesson, selCat,
@@ -11185,7 +11185,7 @@ body.present .eqbox { font-size: 26px; }
     function buildMicroInset(it, eq, plan) {
       var mic = plan ? buildParticleSim(it, eq, plan, stubRows(), { lastChild: { innerHTML: '' } }, { slave: true, W: 420, H: 380 }) : CL.microExtra.build(it, { slave: true, W: 420, H: 380 });
       var cur = 0, tgt = 0, raf = 0, last = 0, sizes = ['sm', 'md', 'lg'], si = 0, folded = false, drag = null;
-      /* NH₃ LAB: khung vi mô nổi KHÔNG được tràn ra ngoài khung hình thao tác (trên điện thoại khung hình chỉ cao ~140 px nên khung vi mô che mất giá hóa chất).
+      /* N–S LAB: khung vi mô nổi KHÔNG được tràn ra ngoài khung hình thao tác (trên điện thoại khung hình chỉ cao ~140 px nên khung vi mô che mất giá hóa chất).
          Nếu khung vi mô cao hơn khung hình → “gắn” xuống ngay dưới khung hình (xếp theo dòng, không đè lên gì); đo ở trạng thái nổi nên không bị nhấp nháy qua lại. */
       var fitKey = '', userFold = false, autoFolded = false;
       function fit(force) {
@@ -11705,7 +11705,7 @@ body.present .eqbox { font-size: 26px; }
     var grid = h('div', { class: 'app-cat' });
     var detail = h('section', { class: 'card app-detail', 'aria-live': 'polite' }, h('p', { class: 'muted', text: 'Bấm vào một dụng cụ để xem công dụng, cách dùng, lỗi thường gặp, lưu ý an toàn và các thí nghiệm dùng dụng cụ đó.' }));
     var current = null;
-    var CATALOG = CL.site ? CL.apparatus.filter(function (a) { return usedBy(a.id).length; }) : CL.apparatus;   // NH₃ LAB: chỉ các dụng cụ dùng trong các thí nghiệm của website
+    var CATALOG = CL.site ? CL.apparatus.filter(function (a) { return usedBy(a.id).length; }) : CL.apparatus;   // N–S LAB: chỉ các dụng cụ dùng trong 17 thí nghiệm của chương
 
     function show(a) {
       current = a.id; detail.innerHTML = '';
@@ -11732,7 +11732,7 @@ body.present .eqbox { font-size: 26px; }
     function render() {
       var qs = L.norm(q.value || '').trim();
       var list = CATALOG.filter(function (a) { return !qs || L.norm(a.vi + ' ' + a.intl + ' ' + a.use).indexOf(qs) >= 0; });
-      count.textContent = 'Có ' + list.length + '/' + CATALOG.length + ' dụng cụ' + (CL.site ? ' dùng trong ' + CL.library.length + ' thí nghiệm của website.' : '.');
+      count.textContent = 'Có ' + list.length + '/' + CATALOG.length + ' dụng cụ' + (CL.site ? ' dùng trong 17 thí nghiệm của Chương 2.' : '.');
       grid.innerHTML = '';
       list.forEach(function (a) {
         grid.appendChild(h('button', { type: 'button', class: 'app-card' + (a.id === current ? ' sel' : ''), 'data-id': a.id, 'aria-label': a.vi + ' (' + a.intl + ')', onclick: function () { show(a); detail.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } },
@@ -11759,33 +11759,33 @@ body.present .eqbox { font-size: 26px; }
   var T = CL.teacher = {};
 
   T.flow = [
-    ['Dự đoán', 'Chọn một thí nghiệm trong danh sách <b>6 thí nghiệm về Nitrogen, Ammonia và muối ammonium</b> (lọc theo bài học, mức nguy hiểm, loại phản ứng), nêu tình huống thực tế rồi cho HS điền <b>Khung dự đoán</b> (hiện tượng, mức nguy hiểm, giả thuyết) và bấm <b>Khóa dự đoán</b> trước khi xem kết quả. Có thể cho thảo luận theo cặp/nhóm.'],
-    ['Quan sát – thao tác ảo', 'Mỗi thí nghiệm có hai chế độ: <b>Xem sẵn</b> (chất đã có trong dụng cụ, GV chiếu cho cả lớp quan sát từng giai đoạn) và <b>Tự thao tác</b> (HS tự <b>lấy hóa chất ở giá, kéo thả vào dụng cụ</b>, rót / nhỏ giọt / xúc thìa / gắp – thả đúng thứ tự, rồi quan sát; có chế độ <b>hướng dẫn từng bước</b> và <b>tự thực hành</b>). Với các phản ứng nguy hiểm hoặc khó (ví dụ NO, ammonia đặc và hydrogen chloride đặc bay hơi) <b>chỉ làm ảo – không làm thật</b>; mô phỏng chỉ nêu hiện tượng và nguyên lý, <b>không đưa lượng, nồng độ, nhiệt độ hay quy trình có thể làm theo ngoài đời</b>.'],
+    ['Dự đoán', 'Chọn một thí nghiệm trong danh sách <b>17 thí nghiệm của Chương 2. Nitrogen và sulfur</b> (lọc theo bài học, mức nguy hiểm, loại phản ứng), nêu tình huống thực tế rồi cho HS điền <b>Khung dự đoán</b> (hiện tượng, mức nguy hiểm, giả thuyết) và bấm <b>Khóa dự đoán</b> trước khi xem kết quả. Có thể cho thảo luận theo cặp/nhóm.'],
+    ['Quan sát – thao tác ảo', 'Mỗi thí nghiệm có hai chế độ: <b>Xem sẵn</b> (chất đã có trong dụng cụ, GV chiếu cho cả lớp quan sát từng giai đoạn) và <b>Tự thao tác</b> (HS tự <b>lấy hóa chất ở giá, kéo thả vào dụng cụ</b>, rót / nhỏ giọt / xúc thìa / gắp – thả đúng thứ tự, rồi quan sát; có chế độ <b>hướng dẫn từng bước</b> và <b>tự thực hành</b>). Với các phản ứng nguy hiểm hoặc khó (ví dụ NO₂, SO₂, H₂SO₄ đặc, SO₃) <b>chỉ làm ảo – không làm thật</b>; mô phỏng chỉ nêu hiện tượng và nguyên lý, <b>không đưa lượng, nồng độ, nhiệt độ hay quy trình có thể làm theo ngoài đời</b>.'],
     ['Vĩ mô + vi mô cùng khung', 'Tab mặc định <b>“Vĩ mô + vi mô”</b> đặt thí nghiệm (mắt thường thấy) và các hạt (nguyên tử – ion – phân tử) <b>trong cùng một khung hình</b>, chạy đồng bộ theo thanh thời gian. Ở chế độ 3D, HS <b>bấm vào ống nghiệm để cầm</b>: kéo lên, dịch sang bên, <b>nghiêng</b> (nghiêng quá thì chất lỏng đổ ra bàn), <b>lắc</b>, thả về giá hoặc <b>làm rơi</b> (ống vỡ – lời nhắc an toàn).'],
-    ['🔬 Vi mô TƯƠNG TÁC (cả 6 thí nghiệm)', 'Cả <b>6 thí nghiệm</b> đều có hình vi mô tương tác ở tab <b>“Vi mô”</b>, tab <b>“Vĩ mô + vi mô”</b> và ô <b>“Vi mô – cùng khung”</b> trong Tự thao tác. HS <b>rê chuột</b> vào hạt để xem tên và vai trò, <b>bấm</b> để ghim thẻ giải thích (nút “Tô sáng mọi hạt cùng loại”), <b>kéo – ném</b> hạt; trong tab Vi mô, <b>kéo hai chất phản ứng khác loại chạm nhau</b> thì phản ứng xảy ra. Có thanh <b>nhiệt độ mô hình</b>, nút <b>Lắc</b> và chú giải bấm được (bàn phím: ← → chọn hạt, Enter ghim, Esc bỏ). Lưu ý với HS: đây là <b>mô hình minh họa</b> (số hạt đại diện, không có lượng chất hay nhiệt độ thật).'],
-    ['🎈 Khám phá tự do', 'Trong mỗi thí nghiệm có tab <b>“Tự do”</b> cho HS muốn <b>thoải mái thử</b>: cho <b>bất kỳ hóa chất nào vào bất kỳ ống nào, theo bất kỳ thứ tự nào</b> (kể cả điều không được làm ở phòng thí nghiệm thật) – <b>không bị từ chối, không trừ điểm, không ghi kết quả</b>. Phản ứng được tính theo trao đổi ion, acid – base, kim loại – acid/muối, oxi hóa – khử; HS thấy kết quả ở <b>vĩ mô</b> (ba ống 3D: cầm – nghiêng – rót sang ống khác) và <b>vi mô</b> (rê để xem tên hạt, bấm để ghim, <b>kéo hạt</b>). Có <b>4 bài “Thử nhanh”</b> bám bài Ammonia – Muối ammonium (NH₄⁺ + OH⁻, NH₃ với phenolphtalein, NH₃ + HCl, Cu(OH)₂ tan trong NH₃ dư). <b>Giới hạn:</b> chỉ dung dịch nước loãng; “1 phần” là lượng chất tan như nhau (định tính, không phải gam hay mol/L); chỗ nào ngoài mô hình thì hệ thống nói rõ. GV nên cho HS <b>dự đoán trước khi thử</b> rồi đối chiếu phương trình ion trong nhật ký.'],
-    ['Giải thích', 'HS dùng <b>mô phỏng hạt</b> và phương trình đã cân bằng để giải thích hiện tượng ở cấp độ vi mô (ví dụ vì sao N₂ trơ ở điều kiện thường, vì sao NH₃ làm xanh quỳ ẩm, vì sao NH₃ gặp HCl tạo khói trắng); hệ thống so sánh dự đoán với kết quả.'],
-    ['Kết nối', 'Liên hệ ứng dụng và hiện tượng đời sống, sản xuất, an toàn và môi trường (phân đạm, sản xuất ammonia, nitrogen trong không khí và tia lửa điện khi có sấm sét…); HS ghi phần <b>phản ánh</b> (điều đã đúng, điều chưa đúng, vì sao).'],
+    ['🔬 Vi mô TƯƠNG TÁC (cả 17 thí nghiệm)', 'Cả <b>17 thí nghiệm</b> đều có hình vi mô tương tác ở tab <b>“Vi mô”</b>, tab <b>“Vĩ mô + vi mô”</b> và ô <b>“Vi mô – cùng khung”</b> trong Tự thao tác. HS <b>rê chuột</b> vào hạt để xem tên và vai trò, <b>bấm</b> để ghim thẻ giải thích (nút “Tô sáng mọi hạt cùng loại”), <b>kéo – ném</b> hạt; trong tab Vi mô, <b>kéo hai chất phản ứng khác loại chạm nhau</b> thì phản ứng xảy ra. Có thanh <b>nhiệt độ mô hình</b>, nút <b>Lắc</b> và chú giải bấm được (bàn phím: ← → chọn hạt, Enter ghim, Esc bỏ). Lưu ý với HS: đây là <b>mô hình minh họa</b> (số hạt đại diện, không có lượng chất hay nhiệt độ thật).'],
+    ['🎈 Khám phá tự do', 'Trong mỗi thí nghiệm có tab <b>“Tự do”</b> cho HS muốn <b>thoải mái thử</b>: cho <b>bất kỳ hóa chất nào vào bất kỳ ống nào, theo bất kỳ thứ tự nào</b> (kể cả điều không được làm ở phòng thí nghiệm thật) – <b>không bị từ chối, không trừ điểm, không ghi kết quả</b>. Phản ứng được tính theo trao đổi ion, acid – base, kim loại – acid/muối, oxi hóa – khử; HS thấy kết quả ở <b>vĩ mô</b> (ba ống 3D: cầm – nghiêng – rót sang ống khác) và <b>vi mô</b> (rê để xem tên hạt, bấm để ghim, <b>kéo hạt</b>). Có <b>9 bài “Thử nhanh”</b> bám Chương 2 (NH₄⁺ + OH⁻, NH₃ với phenolphtalein, Cu + HNO₃, SO₂, nhận biết SO₄²⁻…). <b>Giới hạn:</b> chỉ dung dịch nước loãng; “1 phần” là lượng chất tan như nhau (định tính, không phải gam hay mol/L); chỗ nào ngoài mô hình thì hệ thống nói rõ. GV nên cho HS <b>dự đoán trước khi thử</b> rồi đối chiếu phương trình ion trong nhật ký.'],
+    ['Giải thích', 'HS dùng <b>mô phỏng hạt</b> và phương trình đã cân bằng để giải thích hiện tượng ở cấp độ vi mô (ví dụ vì sao N₂ trơ ở điều kiện thường, vì sao NH₃ làm xanh quỳ ẩm, vì sao H₂SO₄ đặc có tính háo nước và oxi hóa mạnh); hệ thống so sánh dự đoán với kết quả.'],
+    ['Kết nối', 'Liên hệ ứng dụng và hiện tượng đời sống, sản xuất, an toàn và môi trường (phân đạm, mưa acid, sản xuất sulfuric acid…); HS ghi phần <b>phản ánh</b> (điều đã đúng, điều chưa đúng, vì sao).'],
     ['Vận dụng', 'Làm 4 câu hỏi vận dụng của thí nghiệm, tải <b>phiếu học tập</b> (Word/PDF) của từng thí nghiệm; xem tab Tiến độ và tải báo cáo kết quả.']
   ];
 
   /* [mã NL, tên năng lực, hoạt động gợi ý trong mô phỏng] */
   T.nls = [
-    ['1.1', 'Duyệt, tìm kiếm và lọc dữ liệu, thông tin và nội dung số', 'Lọc 6 thí nghiệm theo bài học, mức nguy hiểm, loại phản ứng; đọc bảng dụng cụ, phương trình, mô phỏng hạt để tìm thông tin cần cho dự đoán.'],
+    ['1.1', 'Duyệt, tìm kiếm và lọc dữ liệu, thông tin và nội dung số', 'Lọc 17 thí nghiệm theo bài học, mức nguy hiểm, loại phản ứng; đọc bảng dụng cụ, phương trình, mô phỏng hạt để tìm thông tin cần cho dự đoán.'],
     ['1.2', 'Đánh giá dữ liệu, thông tin và nội dung số', 'So sánh dự đoán với kết quả; nhận ra giới hạn của mô phỏng định tính (tốc độ chỉ để so sánh).'],
     ['1.3', 'Quản lý dữ liệu, thông tin và nội dung số', 'Ghi lại kết quả quan sát (phiếu học tập, tiến độ) để lưu và đối chiếu; có thể cho HS chụp/chép số liệu vào báo cáo.'],
     ['2.4', 'Hợp tác thông qua công nghệ số', 'Cho nhóm 2–4 HS chia nhau các thí nghiệm hoặc các vai (người thao tác, người ghi, người giải thích), thống nhất dự đoán rồi cùng giải thích (tổ chức của giáo viên).'],
     ['3.1', 'Phát triển nội dung số', 'HS soạn báo cáo/poster/slide trình bày kết quả và kết luận từ thí nghiệm.'],
     ['4.4', 'Bảo vệ môi trường', 'Thảo luận: thí nghiệm ảo giảm hóa chất, chất thải; nêu quy tắc an toàn khi làm thí nghiệm thật.'],
     ['5.2', 'Xác định nhu cầu và giải pháp công nghệ', 'HS lập luận khi nào dùng mô phỏng, khi nào cần thí nghiệm thật.'],
-    ['5.3', 'Sử dụng sáng tạo công nghệ số', 'Nhiệm vụ thiết kế trên mô phỏng ở tab “Tự do”: tự chọn hóa chất để nhận biết ion NH₄⁺, rồi đối chiếu phương trình ion trong nhật ký.'],
+    ['5.3', 'Sử dụng sáng tạo công nghệ số', 'Nhiệm vụ thiết kế trên mô phỏng ở tab “Tự do”: tự chọn hóa chất để nhận biết ion NH₄⁺ hoặc SO₄²⁻, rồi đối chiếu phương trình ion trong nhật ký.'],
     ['6.3', 'Đánh giá trí tuệ nhân tạo', 'Website <b>không dùng AI</b>. Nếu giáo viên cho HS hỏi công cụ AI về bài này, có thể yêu cầu HS đối chiếu câu trả lời AI với kết quả mô phỏng.']
   ];
 
   T.build = function (host) {
     host.innerHTML = '';
     var card = h('div', { class: 'card teacher' }, h('h2', { text: 'Dành cho giáo viên' }),
-      h('p', { class: 'muted', text: 'Gợi ý tổ chức dạy học Nitrogen, Ammonia và muối ammonium (Hóa học 11, Chương 2) bằng mô phỏng và đối chiếu với Khung năng lực số cho người học (Thông tư 02/2025/TT-BGDĐT).' }));
+      h('p', { class: 'muted', text: 'Gợi ý tổ chức dạy học Chương 2. Nitrogen và sulfur (Hóa học 11) bằng mô phỏng và đối chiếu với Khung năng lực số cho người học (Thông tư 02/2025/TT-BGDĐT).' }));
     card.appendChild(h('h3', { text: 'Quy trình 5 bước' }));
     var ol = h('ol', { class: 'flow' });
     T.flow.forEach(function (s) { ol.appendChild(h('li', null, h('b', { text: s[0] + ': ' }), h('span', { html: s[1] }))); });
@@ -11805,14 +11805,14 @@ body.present .eqbox { font-size: 26px; }
     card.appendChild(h('h3', { text: 'Khung kế hoạch bài dạy với một thí nghiệm' }));
     var plan = ['Mục tiêu bài học', 'Yêu cầu cần đạt (đối chiếu SGK và chương trình GDPT 2018)', 'Chuẩn bị học liệu (hồ sơ thí nghiệm, phiếu học tập)', 'Thiết bị dạy học (máy chiếu, bật “Chế độ trình chiếu”)', 'Tiến trình: Dự đoán → Quan sát → Giải thích → Kết nối → Vận dụng', 'Hoạt động của giáo viên và của học sinh ở từng bước', 'Sản phẩm học tập: dự đoán đã khóa, bảng quan sát, phiếu học tập', 'Năng lực phát triển: hóa học, chung, số (bảng trên)', 'Phương pháp đánh giá: rubric 4 mức, tiến độ trong tab Tiến độ', 'Câu hỏi thảo luận: lấy ở bước 4 của từng thí nghiệm'];
     var pl = h('ol', { class: 'flow' }); plan.forEach(function (x) { pl.appendChild(h('li', { text: x })); }); card.appendChild(pl);
-    card.appendChild(h('p', { class: 'muted', text: 'Phiếu học tập của từng thí nghiệm: mở một thí nghiệm trong tab Thí nghiệm, bấm “In / lưu PDF phiếu học tập” hoặc “Tải phiếu học tập (Word)”. Báo cáo kết quả của phiên làm việc: tab Tiến độ.' }));
+    card.appendChild(h('p', { class: 'muted', text: 'Phiếu học tập của từng thí nghiệm: mở một thí nghiệm trong tab Thí nghiệm Chương 2, bấm “In / lưu PDF phiếu học tập” hoặc “Tải phiếu học tập (Word)”. Báo cáo kết quả của phiên làm việc: tab Tiến độ.' }));
     host.appendChild(card);
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script>
-/* app.js – NH₃ LAB: điều khiển 4 tab (Thí nghiệm, Dụng cụ, Tiến độ, Dành cho giáo viên). */
+/* app.js – N–S LAB: điều khiển 4 tab (Thí nghiệm Chương 2, Dụng cụ, Tiến độ, Dành cho giáo viên). */
 (function () {
   'use strict';
   var CL = window.CL, U = CL.util, G = CL.grading, h = U.h;
@@ -11859,7 +11859,7 @@ body.present .eqbox { font-size: 26px; }
   function exportReport(s) {
     var rows = Object.keys(s.byGroup).sort().map(function (g) { var v = s.byGroup[g]; return '<tr><td>' + U.esc(g) + '</td><td>' + v.correct + '/' + v.done + '</td></tr>'; }).join('');
     var html = '<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo kết quả</title><style>body{font-family:"Times New Roman",serif;font-size:14pt;line-height:1.5;margin:2cm 2cm 2cm 3cm}</style></head><body>' +
-      '<h2 style="text-align:center">BÁO CÁO KẾT QUẢ HỌC TẬP – NH₃ LAB (Hóa học 11: Nitrogen, Ammonia và muối ammonium)</h2><p>Họ và tên: ………………………… Lớp: …………</p>' +
+      '<h2 style="text-align:center">BÁO CÁO KẾT QUẢ HỌC TẬP – N–S LAB (Hóa học 11, Chương 2. Nitrogen và sulfur)</h2><p>Họ và tên: ………………………… Lớp: …………</p>' +
       '<p>Số câu đã làm: ' + s.answered + ' · Số câu đúng hoàn toàn: ' + s.correct + ' · Số lượt kiểm tra: ' + s.attempts + '</p>' +
       '<table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Nhóm nội dung</th><th>Đúng/Đã làm</th></tr>' + rows + '</table>' +
       '<p><i>Dữ liệu chỉ lưu tạm trong trình duyệt của phiên làm việc, không thu thập thông tin cá nhân. Năng lực cần đánh giá bằng minh chứng, không chỉ bằng số câu đúng.</i></p></body></html>';
