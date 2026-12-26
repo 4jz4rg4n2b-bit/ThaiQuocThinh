@@ -589,9 +589,9 @@ body.present .eqbox { font-size: 26px; }
 
 /* ===== v4.6 – VĨ MÔ + VI MÔ CÙNG MỘT KHUNG HÌNH ===== */
 .dual-frame { border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); padding: 10px 12px 8px; margin: 6px 0 12px; }
-.dual-head { display: grid; grid-template-columns: minmax(0, 1.2fr) 60px minmax(0, 1fr); gap: 0 0; align-items: center; margin: 0 0 6px; font-size: 15px; }
+.dual-head { display: grid; grid-template-columns: minmax(0, 1.2fr) 76px minmax(0, 1fr); gap: 0 0; align-items: center; margin: 0 0 6px; font-size: 15px; }
 .dual-head .dh-a { grid-column: 1; } .dual-head .dh-b { grid-column: 3; }
-.dual-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) 60px minmax(0, 1fr); align-items: stretch; }
+.dual-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) 76px minmax(0, 1fr); align-items: stretch; }
 .dual-macro { min-width: 0; grid-column: 1; } .dual-micro { grid-column: 3; } .dual-macro .scene-box { margin: 0; } .dual-macro .scene-wrap { max-width: 100% !important; }
 .dual-micro { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 6px; background: var(--chart-bg); align-self: start; }
 .dual-micro .micro-box { margin: 0; } .dual-micro .micro-wrap { max-width: 100% !important; }
@@ -601,7 +601,7 @@ body.present .eqbox { font-size: 26px; }
 .dual-lens svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
 .dual-lens .lc { fill: rgba(90, 167, 230, .10); stroke: var(--brand); stroke-width: 2.4; }
 .dual-lens .ll { stroke: var(--brand); stroke-width: 1.6; stroke-dasharray: 5 4; opacity: .8; }
-.dual-zoom { position: absolute; width: 60px; font-size: 11px; line-height: 1.2; text-align: center; color: var(--muted); background: var(--card); border-radius: 6px; padding: 1px 2px; }
+.dual-zoom { position: absolute; width: 74px; font-size: 10.5px; line-height: 1.25; text-align: center; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; box-shadow: 0 1px 4px rgba(15, 35, 60, .08); }
 .dual-note { margin: 8px 2px 0; font-size: 13.5px; }
 @media (max-width: 980px) {
   .dual-head { display: none; }
@@ -855,6 +855,73 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
 .steps-list .st-warn { grid-column: 2; font-size: .8rem; font-weight: 400; }
 .ops-how { font-size: .88rem; margin: 2px 0 8px; }
 
+
+/* ===== v19 – GOM HƯỚNG DẪN & CẢNH BÁO THÀNH KÍ HIỆU TRỎ CHUỘT / CHẠM HIỆN NỘI DUNG ===== */
+.tip-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.step-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: 0 0 8px; }
+.step-head-row > h2, .step-head-row > h3, .step-head-row > h4 { margin: 0 !important; }
+.exp-head { padding: 10px 14px; }
+.exp-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 4px; }
+.exp-title-row > h2 { margin: 0; font-size: 18px; }
+.tip-wrap { position: relative; display: inline-flex; align-items: center; }
+.tip-btn {
+  appearance: none; display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; min-height: 30px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  white-space: nowrap;
+}
+.tip-btn .tip-ic { font-size: 14px; line-height: 1; }
+.tip-btn.tip-info { background: var(--brand-soft); border-color: rgba(31, 111, 181, .45); color: var(--brand); }
+.tip-btn.tip-warn { background: var(--warn-bg); border-color: rgba(179, 107, 0, .45); color: var(--warn); }
+.tip-btn.tip-danger { background: var(--bad-bg); border-color: rgba(192, 57, 43, .55); color: var(--bad); }
+.tip-btn.tip-ok { background: var(--ok-bg); border-color: rgba(29, 138, 78, .45); color: var(--ok); }
+.tip-wrap:hover > .tip-btn, .tip-wrap.open > .tip-btn, .tip-btn:focus-visible {
+  box-shadow: 0 2px 8px rgba(15, 35, 60, .14); filter: brightness(.97);
+}
+.tip-pop {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+  width: max-content; min-width: 240px; max-width: min(440px, 90vw);
+  padding: 10px 13px; border-radius: 12px;
+  background: var(--card); color: var(--ink);
+  border: 1.5px solid var(--line); box-shadow: 0 10px 28px rgba(10, 28, 52, .20);
+  font-size: 13.5px; font-weight: 400; line-height: 1.5; text-align: left;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(var(--tip-dx, 0px), -4px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.tip-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.tip-wrap.flip-up .tip-pop { top: auto; bottom: calc(100% + 8px); transform: translate(var(--tip-dx, 0px), 4px); }
+.tip-wrap.flip-up .tip-pop::before { top: auto; bottom: -12px; }
+.tip-pop.tip-info { border-left: 4px solid var(--brand); }
+.tip-pop.tip-warn { border-left: 4px solid var(--warn); }
+.tip-pop.tip-danger { border-left: 4px solid var(--bad); }
+.tip-pop.tip-ok { border-left: 4px solid var(--ok); }
+.tip-wrap:hover > .tip-pop,
+.tip-wrap:focus-within > .tip-pop,
+.tip-wrap.open > .tip-pop {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translate(var(--tip-dx, 0px), 0);
+}
+.tip-pop-title { font-weight: 800; margin: 0 0 5px; font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
+.tip-pop.tip-danger .tip-pop-title { color: var(--bad); }
+.tip-pop.tip-warn .tip-pop-title { color: var(--warn); }
+.tip-pop.tip-info .tip-pop-title { color: var(--brand); }
+.tip-pop.tip-ok .tip-pop-title { color: var(--ok); }
+.tip-pop p { margin: 4px 0; }
+.tip-pop ul { margin: 4px 0 4px 18px; padding: 0; }
+.tip-pop li { margin: 3px 0; }
+.tip-pop .lvl-legend { gap: 6px; }
+.tip-pop .lvl-row { font-size: 12.5px; line-height: 1.4; }
+.stepper { margin: 8px 0; }
+.obs-tabs { margin: 4px 0 8px; }
+.sbx-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0 0 8px; }
+@media (max-width: 600px) {
+  .tip-btn { padding: 4px 8px; font-size: 12.5px; }
+  .tip-pop { max-width: min(340px, 92vw); font-size: 13px; }
+}
+
 </style>
 </head>
 <body>
@@ -982,6 +1049,83 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
         else el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
       }
       return el;
+    },
+    /* v19: kí hiệu (pill) nhỏ gọn; trỏ chuột hoặc chạm để mở hộp hướng dẫn/cảnh báo, tự căn không tràn màn hình */
+    tipPill: function (opts) {
+      opts = opts || {};
+      var kind = opts.kind || 'info';
+      var btn = U.h('button', {
+        type: 'button',
+        class: 'tip-btn tip-' + kind,
+        'aria-expanded': 'false',
+        'aria-label': (opts.title || opts.label || 'Thông tin') + ' (trỏ chuột hoặc bấm để xem)'
+      },
+        opts.icon ? U.h('span', { class: 'tip-ic', 'aria-hidden': 'true', text: opts.icon }) : null,
+        opts.label ? U.h('span', { class: 'tip-lb', text: opts.label }) : null
+      );
+      var popBody = U.h('div', { class: 'tip-pop-body' });
+      var pop = U.h('div', { class: 'tip-pop tip-' + kind, role: 'tooltip' },
+        opts.title ? U.h('div', { class: 'tip-pop-title', text: (opts.icon ? opts.icon + ' ' : '') + opts.title }) : null,
+        popBody
+      );
+      function setContent(content) {
+        popBody.innerHTML = '';
+        if (!content) return;
+        if (typeof content === 'string') popBody.innerHTML = content;
+        else if (Array.isArray(content)) content.forEach(function (n) { if (n) popBody.appendChild(typeof n === 'string' ? document.createTextNode(n) : n); });
+        else popBody.appendChild(content);
+      }
+      if (opts.node) setContent(opts.node);
+      else if (opts.html) popBody.innerHTML = opts.html;
+      else if (opts.text) popBody.textContent = opts.text;
+
+      var wrap = U.h('span', { class: 'tip-wrap' }, btn, pop);
+
+      function adjust() {
+        wrap.classList.remove('flip-up');
+        pop.style.setProperty('--tip-dx', '0px');
+        var rect = pop.getBoundingClientRect();
+        var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 768;
+        var dx = 0;
+        if (rect.right > vw - 10) dx = (vw - 10) - rect.right;
+        if (rect.left + dx < 10) dx += 10 - (rect.left + dx);
+        if (dx) pop.style.setProperty('--tip-dx', Math.round(dx) + 'px');
+        if (rect.bottom > vh - 10 && rect.top - rect.height - 46 > 10) {
+          wrap.classList.add('flip-up');
+        }
+      }
+
+      wrap.addEventListener('mouseenter', adjust);
+      wrap.addEventListener('focusin', adjust);
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willOpen = !wrap.classList.contains('open');
+        document.querySelectorAll('.tip-wrap.open').forEach(function (w) {
+          if (w !== wrap) { w.classList.remove('open'); var b = w.querySelector('.tip-btn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+        });
+        wrap.classList.toggle('open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        if (willOpen) adjust();
+      });
+      if (!U._tipDocBound && typeof document !== 'undefined') {
+        U._tipDocBound = true;
+        document.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('.tip-wrap')) return;
+          document.querySelectorAll('.tip-wrap.open').forEach(function (w) {
+            w.classList.remove('open'); var b = w.querySelector('.tip-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.tip-wrap.open').forEach(function (w) {
+              w.classList.remove('open'); var b = w.querySelector('.tip-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+            });
+          }
+        });
+      }
+      wrap.setContent = setContent;
+      return wrap;
     }
   };
 
@@ -2592,7 +2736,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
 "source": "SGK (đối chiếu)",
 "doc": {
 "ident": "Lớp 11 – Chương 2. Nitrogen và sulfur – Sulfuric acid và muối sulfate. Trạng thái: SGK (đối chiếu). Phân loại: Hút nước; tỏa nhiệt; oxi hóa – khử phụ.",
-"chem": "Saccharose C₁₂H₂₂O₁₁; H₂SO₄ đặc; sản phẩm carbon C.",
+"chem": "Sucrose C₁₂H₂₂O₁₁; H₂SO₄ đặc; sản phẩm carbon C.",
 "cond": "H₂SO₄ đặc; phản ứng phụ sinh khí khi nóng.",
 "before": "Đường trắng.",
 "during": "Hóa nâu rồi đen, phồng lên.",
@@ -7229,7 +7373,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     var toast = document.createElement('div'); toast.className = 's3d-toast'; toast.hidden = true; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite'); host.appendChild(toast); var toastT = 0;
     function say3(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { toast.hidden = true; }, 7000); }
     var TOASTS = {
-      spill: '💧 Chất lỏng đổ ra bàn. Ngoài đời thật: lau ngay, đeo găng, báo giáo viên (nhất là axit, bazơ). Ở phòng thí nghiệm ảo em được thử – không bị trừ điểm.',
+      spill: '💧 Chất lỏng đổ ra bàn. Ngoài đời thật: lau ngay, đeo găng, báo giáo viên (nhất là acid, base). Ở phòng thí nghiệm ảo em được thử – không bị trừ điểm.',
       drop: '💥 Ống nghiệm vỡ! Ngoài đời thật: KHÔNG nhặt thủy tinh bằng tay – báo giáo viên, dùng chổi và hót rác, rồi lau sạch. Ở đây không ai bị thương; ống mới sẽ được đặt lại.',
       reset: '🧪 Đã đặt lại ống mới có cùng nội dung.',
       pourInto: '🫗 Đang rót sang ống bên cạnh. Mô hình chưa tính phản ứng khi trộn hai ống này – muốn cho chất vào ống, dùng tab “Tự thao tác”.'
@@ -8247,7 +8391,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     need: [['tube', 1], ['rack', 1], ['tongs', 1], ['delivery', 1], ['goggles', 1]] });
 
   D.proc('HH11-NS-008', { chems: [
-      C('Cu', 'mẩu đồng Cu (lá hoặc vụn)', 's', '#c96a3b', 'ít nguy hiểm', 'Thu mẩu đồng còn lại, rửa sạch.'),
+      C('Cu', 'mẩu copper Cu (lá hoặc vụn)', 's', '#c96a3b', 'ít nguy hiểm', 'Thu mẩu đồng còn lại, rửa sạch.'),
       C('HNO3c', 'dung dịch nitric acid HNO₃ đặc', 'l', '#f3f2e3', 'ăn mòn rất mạnh, oxi hóa mạnh; sinh khí NO₂ độc', 'Trung hòa rồi thu vào bình chất thải chứa kim loại nặng.'),
       N('HCl', 'dung dịch hydrochloric acid HCl loãng', 'l', 'Cu đứng sau H trong dãy hoạt động nên không tác dụng với HCl loãng; không dùng trong thí nghiệm này.')],
     steps: [T('Cu', 0, { sk: 'lump', sc: '#c96a3b', sa: .7, sp: 'bottom' }, { text: 'Dùng kẹp gắp mẩu đồng nhỏ thả vào đáy ống nghiệm.', warn: Hood }),
@@ -8256,7 +8400,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       O('Đồng tan dần, dung dịch xanh lam, thoát khí màu nâu đỏ (NO₂) mùi hắc.', ['Có khí không màu và dung dịch vẫn trong suốt.', 'Có kết tủa trắng, không có khí.', 'Đồng không tan, không có hiện tượng gì.'])] });
 
   D.proc('HH11-NS-009', { chems: [
-      C('Cu', 'mẩu đồng Cu (lá hoặc vụn)', 's', '#c96a3b', 'ít nguy hiểm', 'Thu mẩu đồng còn lại, rửa sạch.'),
+      C('Cu', 'mẩu copper Cu (lá hoặc vụn)', 's', '#c96a3b', 'ít nguy hiểm', 'Thu mẩu đồng còn lại, rửa sạch.'),
       C('HNO3d', 'dung dịch nitric acid HNO₃ loãng', 'l', CLR, 'ăn mòn, oxi hóa; sinh khí NO độc', 'Trung hòa rồi thu vào bình chất thải chứa kim loại nặng.'),
       N('HNO3c', 'dung dịch nitric acid HNO₃ đặc', 'l', 'HNO₃ ĐẶC tạo khí NO₂ nâu đỏ ngay trong ống, không phải khí NO không màu của thí nghiệm này; không dùng ở đây.', true)],
     steps: [T('Cu', 0, { sk: 'lump', sc: '#c96a3b', sa: .7, sp: 'bottom' }, { text: 'Dùng kẹp gắp mẩu đồng nhỏ thả vào đáy ống nghiệm.', warn: Hood }),
@@ -8296,14 +8440,14 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     rules: [{ op: 'heat', msg: 'Không đun nóng: phản ứng đã tỏa nhiệt rất mạnh.', safety: true }] });
 
   D.proc('HH11-NS-013', { chems: [
-      C('Cu', 'mẩu đồng Cu (lá hoặc vụn)', 's', '#c96a3b', 'ít nguy hiểm', 'Thu mẩu đồng còn lại, rửa sạch.'), H2SO4c(), H2SO4d()],
+      C('Cu', 'mẩu copper Cu (lá hoặc vụn)', 's', '#c96a3b', 'ít nguy hiểm', 'Thu mẩu đồng còn lại, rửa sạch.'), H2SO4c(), H2SO4d()],
     steps: [T('Cu', 0, { sk: 'lump', sc: '#c96a3b', sa: .7, sp: 'bottom' }, { text: 'Dùng kẹp gắp mẩu đồng nhỏ thả vào đáy ống nghiệm.', warn: Hood }),
       P('H2SO4c', 0, [.15, .3], null, 'khoảng 1/6 – 1/3 ống', { warn: 'H₂SO₄ đặc nóng gây bỏng nặng và sinh khí SO₂ độc: làm trong tủ hút.', early: 'Cần cho mẩu đồng vào ống trước.' }),
       H(0, [3, 5], { ph: 1 }, { ph: 2 }, { warn: 'Đun nhẹ, miệng ống hướng ra xa người; không để dung dịch sôi mạnh.', early: 'Cần có mẩu đồng và H₂SO₄ đặc trong ống trước khi đun.' }),
-      O('Đồng tan khi đun nóng, dung dịch xanh lam, thoát khí SO₂ không màu mùi hắc.', ['Không đun nóng cũng tan nhanh, khí không màu mùi trứng thối.', 'Đồng không tan, không có khí.', 'Xuất hiện kết tủa trắng, không có khí.'])] });
+      O('Copper tan khi đun nóng, dung dịch xanh lam, thoát khí SO₂ không màu mùi hắc.', ['Không đun nóng cũng tan nhanh, khí không màu mùi trứng thối.', 'Copper không tan, không có khí.', 'Xuất hiện kết tủa trắng, không có khí.'])] });
 
   D.proc('HH11-NS-014', { chems: [
-      C('sugar', 'đường saccharose C₁₂H₂₂O₁₁ (bột)', 's', '#faf9f4', 'ít nguy hiểm', 'Thu phần than vào thùng chất thải rắn (sau khi nguội hẳn).'), H2SO4c(), H2SO4d()],
+      C('sugar', 'đường sucrose C₁₂H₂₂O₁₁ (bột)', 's', '#faf9f4', 'ít nguy hiểm', 'Thu phần than vào thùng chất thải rắn (sau khi nguội hẳn).'), H2SO4c(), H2SO4d()],
     steps: [S('sugar', 0, [2, 3], { sk: 'powder', sc: '#faf9f4', sa: .6 }, { warn: Hood }),
       Dr('H2SO4c', 0, [3, 6], null, { warn: 'H₂SO₄ đặc gây bỏng nặng; phản ứng tỏa nhiệt mạnh, bốc khói và sinh khí SO₂, CO₂: nhỏ từng giọt, đứng xa.', early: 'Cần cho đường vào cốc trước.' }),
       A(3, { ph: 1 }, { short: 'Đường chuyển nâu, phồng xốp, bốc khói' }), A(4, { ph: 2 }, { short: 'Khối than đen xốp' }),
@@ -9638,22 +9782,29 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       var cls = r.kind === 'error' ? 'bad' : (r.kind === 'info' || r.kind === 'free' ? 'info' : 'ok'), pre = r.kind === 'error' ? (r.safety ? '⚠ Lỗi an toàn: ' : '✖ ') : (r.kind === 'info' ? 'ℹ ' : (r.kind === 'free' ? '🧪 Thử nghiệm ảo (không trừ điểm): ' : '✔ '));
       fb.className = 'ops-fb ' + cls + (r.safety && r.kind !== 'free' ? ' safety' : '') + (r.kind === 'free' ? ' free' : ''); fb.textContent = pre + r.msg;
     }
+    var opsGuidePill = U.tipPill({ icon: '💡', label: 'Hướng dẫn', title: 'Hướng dẫn thao tác ảo', kind: 'info', html: '' });
+    var opsTipBar = h('div', { class: 'tip-bar' },
+      opsGuidePill,
+      safetyPill(),
+      it.level >= 3 ? virtPill() : null
+    );
     var top = h('div', { class: 'ops-top' },
       h('div', { class: 'ops-modes', role: 'group', 'aria-label': 'Chế độ thực hành' },
         modeBtns.guided = h('button', { type: 'button', class: 'btn small', onclick: function () { setMode('guided'); } }, '🧭 Hướng dẫn từng bước'),
         modeBtns.self = h('button', { type: 'button', class: 'btn small', onclick: function () { setMode('self'); } }, '🧪 Tự thực hành'),
         modeBtns.free = h('button', { type: 'button', class: 'btn small', id: 'ops-free', title: 'Thoải mái thử mọi thao tác, kể cả điều không được làm ở phòng thí nghiệm thật – không bị trừ điểm, không ghi vào kết quả', onclick: function () { setMode('free'); } }, '🎈 Khám phá bài này'),
         opts.onFree ? h('button', { type: 'button', class: 'btn small primary', id: 'ops-sandbox', title: 'Mở phòng thí nghiệm TỰ DO: cho bất kỳ hóa chất nào vào bất kỳ ống nào, theo bất kỳ thứ tự nào; xem cả vĩ mô lẫn vi mô', onclick: function () { opts.onFree(); } }, '🎈 Phòng thí nghiệm TỰ DO – thử mọi hóa chất') : null),
-      h('span', { class: 'muted ops-modehint', id: 'ops-modehint' }));
+      opsTipBar);
     root_.appendChild(top);
-    var noteEl = h('p', { class: 'muted ops-note' }); root_.appendChild(noteEl);
     root_.appendChild(secApp); root_.appendChild(secWork); root_.appendChild(secRes); root_.appendChild(fb);
 
     function setMode(m) {
       cancelDrag(); stopHold(); sc.setFx(null); core.reset(m); autoSig = ''; scored = false; openQ = null; sel = { chem: null, v: 0 }; sc.setSelected(-1);
       Object.keys(modeBtns).forEach(function (k) { modeBtns[k].classList.toggle('primary', k === m); modeBtns[k].setAttribute('aria-pressed', k === m ? 'true' : 'false'); });
-      var mh = root_.querySelector('#ops-modehint'); if (mh) mh.textContent = m === 'guided' ? 'Hệ thống chỉ nhận đúng bước hiện tại và gợi ý từng bước.' : (m === 'free' ? 'Thoải mái thử mọi thứ, kể cả điều KHÔNG được làm ở phòng thí nghiệm thật. Không trừ điểm, không ghi kết quả.' : 'Em tự quyết định dụng cụ, hóa chất và thứ tự; chỉ báo khi sai (xin gợi ý sẽ bị trừ điểm).');
-      noteEl.textContent = 'Lượng chất chỉ là ước lượng định tính (phần dung tích, số giọt, số thìa), không phải khối lượng thật. ' + (m === 'free' ? 'Ở chế độ khám phá, thao tác “không được làm” vẫn được thử: hệ thống chỉ giải thích hậu quả ngoài đời thật, không trừ điểm. Mô hình chỉ vẽ ra các hiện tượng đã được kiểm chứng của bài này, không bịa thêm phản ứng.' : 'Thao tác sai sẽ bị từ chối và ghi lại để em rút kinh nghiệm.');
+      var modeTxt = m === 'guided' ? 'Hệ thống chỉ nhận đúng bước hiện tại và gợi ý từng bước.' : (m === 'free' ? 'Thoải mái thử mọi thứ, kể cả điều KHÔNG được làm ở phòng thí nghiệm thật. Không trừ điểm, không ghi kết quả.' : 'Em tự quyết định dụng cụ, hóa chất và thứ tự; chỉ báo khi sai (xin gợi ý sẽ bị trừ điểm).');
+      var qualTxt = 'Lượng chất chỉ là ước lượng định tính (phần dung tích, số giọt, số thìa), không phải khối lượng thật. ' + (m === 'free' ? 'Ở chế độ khám phá, thao tác “không được làm” vẫn được thử: hệ thống chỉ giải thích hậu quả ngoài đời thật, không trừ điểm. Mô hình chỉ vẽ ra các hiện tượng đã được kiểm chứng của bài này, không bịa thêm phản ứng.' : 'Thao tác sai sẽ bị từ chối và ghi lại để em rút kinh nghiệm.');
+      var hasContG = hasOp('pour') || hasOp('bubble');
+      opsGuidePill.setContent('<p><b>Cách thao tác:</b> Chọn chất (cột trái) → <b>kéo vào dụng cụ</b> hoặc bấm nút <b>Thao tác</b> → <b>quan sát</b>.' + (hasContG ? ' (Rót / sục khí: nhấn giữ nút).' : '') + '</p><p><b>Chế độ hiện tại:</b> ' + U.esc(modeTxt) + '</p><p class="muted">' + U.esc(qualTxt) + '</p>');
       fb.className = 'ops-fb info'; fb.textContent = m === 'guided' ? 'Chế độ hướng dẫn: làm theo từng bước ở khung bên phải.' : (m === 'free' ? 'Chế độ khám phá tự do: mọi dụng cụ đã có sẵn trên bàn. Hãy thử mọi thứ – kể cả điều không được làm ở phòng thí nghiệm thật.' : 'Chế độ tự thực hành: hãy tự lên kế hoạch rồi chọn dụng cụ.');
       buildApp(); refresh();
       if (quick || m === 'free') quickStart();
@@ -9673,27 +9824,42 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       infoBox.appendChild(h('div', { class: 'ai-head' }, h('span', { class: 'app-ico', html: a.svg }), h('div', null, h('b', { text: a.vi }), h('div', { class: 'muted' }, h('em', { text: a.intl })))));
       [['Công dụng', a.use], ['Cách dùng đúng', a.how], ['Lỗi thường gặp', a.err], ['An toàn', a.safe]].forEach(function (r) { infoBox.appendChild(h('p', null, h('b', { text: r[0] + ': ' }), r[1])); });
     }
-    /* khung lưu ý an toàn trước khi làm (hiện ở bước chọn dụng cụ; ở chế độ vào thẳng bàn thí nghiệm thì hiện ngay đầu khu thực hành) */
-    function safetyBox() {
+    /* v19: gom lưu ý an toàn & cảnh báo chỉ làm ảo thành các kí hiệu nhỏ gọn (trỏ chuột / chạm để xem) */
+    function safetyPill() {
       var warns = []; proc.steps.forEach(function (s) { if (s.warn && warns.indexOf(s.warn) < 0) warns.push(s.warn); });
-      var det = h('details', { class: 'ops-warn', open: true }, h('summary', { text: '⚠ Lưu ý an toàn trước khi làm' }),
-        h('ul', null, ['Đeo kính bảo hộ (và găng tay nếu giáo viên yêu cầu); buộc tóc gọn; không nếm, không ngửi trực tiếp hóa chất.'].concat(warns).map(function (w) { return h('li', { text: w }); })),
-        h('p', { class: 'muted', text: 'Mô phỏng thay thế cho việc thực hành thật khi chưa đủ điều kiện; khi làm thật phải có giáo viên giám sát và theo quy định phòng thí nghiệm.' }));
-      if (!(it.level >= 3)) return det;
-      return h('div', { class: 'ops-safety' }, virtBox(), det);
+      return U.tipPill({
+        icon: '⚠️', label: 'An toàn', title: 'Lưu ý an toàn trước khi làm', kind: 'warn',
+        node: [
+          h('ul', null, ['Đeo kính bảo hộ (và găng tay nếu giáo viên yêu cầu); buộc tóc gọn; không nếm, không ngửi trực tiếp hóa chất.'].concat(warns).map(function (w) { return h('li', { text: w }); })),
+          h('p', { class: 'muted', text: 'Mô phỏng thay thế cho việc thực hành thật khi chưa đủ điều kiện; khi làm thật phải có giáo viên giám sát và theo quy định phòng thí nghiệm.' })
+        ]
+      });
     }
-    /* mức 3–4 (nguy hiểm/khó): thao tác chỉ trong mô phỏng – khung cảnh báo nổi bật, luôn hiện (cả ở bước chọn dụng cụ lẫn bàn thí nghiệm) */
-    function virtBox() {
+    function virtPill() {
       var lvTxt = it.level >= 4 ? 'mức 4 – nguy cơ rất cao' : 'mức 3 – nguy hiểm';
-      return h('div', { class: 'virt-only', role: 'note' }, h('b', { text: '🚫 CHỈ LÀM ẢO – KHÔNG LÀM THẬT.' }),
-        h('span', { html: ' Thí nghiệm này thuộc <b>' + lvTxt + '</b>: ngoài đời chỉ giáo viên/kỹ thuật viên biểu diễn trong tủ hút (hoặc chỉ có trong công nghiệp). Em chỉ <b>thao tác trong mô phỏng</b> để hiểu quy trình, thứ tự và các điều cần tránh. Lượng chất ở đây chỉ là <b>định tính</b>; <b>không có khối lượng, nồng độ, nhiệt độ hay thời gian</b> để làm theo, và <b>không được tự làm lại</b> ở nhà hay ở lớp.' }));
+      return U.tipPill({
+        icon: '🚫', label: 'Chỉ làm ảo', title: 'CHỈ LÀM ẢO – KHÔNG LÀM THẬT', kind: 'danger',
+        html: '<p>Thí nghiệm này thuộc <b>' + lvTxt + '</b>: ngoài đời chỉ giáo viên/kỹ thuật viên biểu diễn trong tủ hút (hoặc chỉ có trong công nghiệp). Em chỉ <b>thao tác trong mô phỏng</b> để hiểu quy trình, thứ tự và các điều cần tránh.</p><p>Lượng chất ở đây chỉ là <b>định tính</b>; <b>không có khối lượng, nồng độ, nhiệt độ hay thời gian</b> để làm theo, và <b>không được tự làm lại</b> ở nhà hay ở lớp.</p>'
+      });
+    }
+    function safetyBox() {
+      return h('div', { class: 'tip-bar' }, it.level >= 3 ? virtPill() : null, safetyPill());
+    }
+    function virtBox() {
+      return h('div', { class: 'tip-bar' }, virtPill());
     }
     function buildApp() {
       secApp.innerHTML = ''; appCards = {};
       var guided = core.mode === 'guided';
-      secApp.appendChild(h('h4', { text: '① Chuẩn bị dụng cụ' }));
-      secApp.appendChild(h('p', { class: 'muted', text: guided ? 'Các dụng cụ có dấu ★ là cần dùng (kèm số lượng). Bấm vào dụng cụ để xem công dụng và cách dùng, dùng nút ＋ / － để chọn số lượng.' : 'Em tự chọn đúng và đủ dụng cụ cho thí nghiệm “' + it.name + '”. Chọn thừa hoặc thiếu đều bị báo. Bấm vào dụng cụ để xem công dụng và cách dùng.' }));
-      secApp.appendChild(safetyBox());
+      secApp.appendChild(h('div', { class: 'step-head-row' },
+        h('h4', { text: '① Chuẩn bị dụng cụ' }),
+        h('div', { class: 'tip-bar' },
+          U.tipPill({
+            icon: 'ℹ️', label: 'Cách chọn', title: 'Hướng dẫn chọn dụng cụ', kind: 'info',
+            text: guided ? 'Các dụng cụ có dấu ★ là cần dùng (kèm số lượng). Bấm vào dụng cụ để xem công dụng và cách dùng, dùng nút ＋ / － để chọn số lượng.' : 'Em tự chọn đúng và đủ dụng cụ cho thí nghiệm “' + it.name + '”. Chọn thừa hoặc thiếu đều bị báo. Bấm vào dụng cụ để xem công dụng và cách dùng.'
+          })
+        )
+      ));
       var grid = h('div', { class: 'app-grid' });
       CL.apparatus.forEach(function (a) {
         var cnt = h('span', { class: 'app-cnt', text: '0', 'aria-live': 'polite' });
@@ -9908,11 +10074,8 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
         h('button', { type: 'button', class: 'btn small', id: 'ops-reset', onclick: function () { setMode(core.mode); } }, '↺ Làm lại từ đầu'),
         h('label', { class: 'pred-toggle' }, tagChk, ' Chú thích trên hình (sẽ tiết lộ hiện tượng)'));
       if (quick) bar.appendChild(h('button', { type: 'button', class: 'btn small', id: 'ops-gate', title: 'Quay lại bước chọn dụng cụ để luyện chọn dụng cụ (làm lại từ đầu)', onclick: function () { quick = false; setMode(core.mode); } }, '📦 Luyện chọn dụng cụ trước'));
-      if (quick) secWork.appendChild(safetyBox()); else if (it.level >= 3) secWork.appendChild(virtBox());
-      secWork.appendChild(h('h4', { text: '② Tự thao tác: lấy hóa chất, cho vào' }));
       var hasCont = hasOp('pour') || hasOp('bubble'), hasDisc = hasOp('drop') || hasOp('spoon') || hasOp('place') || hasOp('open');
       var dragTip_ = hasCont && hasDisc ? ' (rót/sục khí: giữ; nhỏ giọt/xúc/gắp/mở van: thả)' : (hasCont ? ' (giữ nguyên để ' + (hasOp('pour') && hasOp('bubble') ? 'rót/sục khí' : (hasOp('pour') ? 'rót' : 'sục khí')) + ', thả tay để dừng)' : (hasDisc ? ' rồi thả tay' : ''));
-      secWork.appendChild(h('p', { class: 'muted ops-how', html: '<b>Chọn chất</b> (cột trái) → <b>kéo vào dụng cụ</b> hoặc bấm nút <b>Thao tác</b> → <b>quan sát</b>.' + (hasCont ? ' Rót / sục khí: giữ nút.' : '') }));
       secWork.appendChild(bar); if (v3) secWork.appendChild(v3.hint);
       /* giá hóa chất */
       elShelf = h('div', { class: 'shelf inv-list', role: 'listbox', 'aria-label': 'Giá hóa chất' });
@@ -10784,8 +10947,8 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       var order = agents.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); });
       order.forEach(function (a) { if (!a.on || a.hidden) return; ctx.save(); ctx.translate(a.dx, a.dy); a.draw(ctx, a, X, env); ctx.restore(); });
       if (def.drawFront) { ctx.save(); def.drawFront(ctx, X, env); ctx.restore(); }
-      ctx.fillStyle = ink(); ctx.font = '13px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillText(def.note || 'Khung mô hình minh họa (phóng đại cỡ 10⁸ lần; số hạt và kích thước vẽ chỉ để dễ quan sát)', 24, H - 18);
+      ctx.fillStyle = ink(); ctx.font = '11.5px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(def.note || 'Khung mô hình minh họa (phóng đại ~10⁸ lần; số hạt & kích thước vẽ chỉ để dễ quan sát)', 20, H - 18, W - 40);
       stageText();
       ctx.fillStyle = 'rgba(46,134,222,.25)'; ctx.fillRect(20, H - 38, W - 40, 4); ctx.fillStyle = '#2e86de'; ctx.fillRect(20, H - 38, (W - 40) * X, 4);
       if (IX) IX.draw(ctx);
@@ -12067,7 +12230,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
           c.beginPath(); if (c.roundRect) c.roundRect(-28 * k, -16 * k, 56 * k, 32 * k, 7); else c.rect(-28 * k, -16 * k, 56 * k, 32 * k); c.fill(); c.stroke();
           env.text(c, 'C₁₂H₂₂O₁₁', 0, 0, 9.5 * k, br > .5 ? '#fff' : '#2a221c', 'center', true); c.restore();
         },
-        info: function () { return { title: 'Đường saccharose (C₁₂H₂₂O₁₁)', sub: 'chất rắn màu trắng', lines: ['Cấu tạo gồm C, H, O với tỉ lệ H : O = 2 : 1 như nước.', 'Bị H₂SO₄ đặc hút nước chuyển dần từ trắng → nâu → than đen C.'] }; } });
+        info: function () { return { title: 'Đường sucrose (C₁₂H₂₂O₁₁)', sub: 'chất rắn màu trắng', lines: ['Cấu tạo gồm C, H, O với tỉ lệ H : O = 2 : 1 như nước.', 'Bị H₂SO₄ đặc hút nước chuyển dần từ trắng → nâu → than đen C.'] }; } });
     })(s);
     // 10 nguyên tử C hình thành cột carbon xốp dâng cao theo x
     for (var cIdx = 0; cIdx < 10; cIdx++) (function (cIdx) {
@@ -12416,11 +12579,11 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       // Khí NH₃ và HCl bay lên từ đáy nóng tới vùng nguội trên [tSplit .. tRecomb]
       mkMol(env, { type: 'NH3', f: 'NH3', tag: 'NH₃', sc: .66, x: sx - 12 * k, y: yMid,
         vis: function (x) { return x >= tSplit && x < tRecomb; },
-        goal: function (x) { var u = clamp((x - tSplit) / Math.max(.05, tRecomb - tSplit), 0, 1); return [sx - 16 * k * (1 - u * .6), lerp(yBot - 22 * k, yTop + 14 * k, u), 0]; },
+        goal: function (x) { var u = clamp((x - tSplit) / Math.max(.05, tRecomb - tSplit), 0, 1); return [sx - 20 * k * (1 - u * .35), lerp(yBot - 26 * k, yTop + 14 * k, u), 0]; },
         info: function () { return { title: 'Khí NH₃', sub: 'sản phẩm nhiệt phân bay lên', lines: ['Bay từ vùng đáy nóng lên vùng thành ống nguội phía trên.'] }; } });
       mkMol(env, { type: 'HCl', f: 'HCl', tag: 'HCl', sc: .66, x: sx + 12 * k, y: yMid,
         vis: function (x) { return x >= tSplit && x < tRecomb; },
-        goal: function (x) { var u = clamp((x - tSplit) / Math.max(.05, tRecomb - tSplit), 0, 1); return [sx + 16 * k * (1 - u * .6), lerp(yBot - 22 * k, yTop + 14 * k, u), 0]; },
+        goal: function (x) { var u = clamp((x - tSplit) / Math.max(.05, tRecomb - tSplit), 0, 1); return [sx + 20 * k * (1 - u * .35), lerp(yBot - 14 * k, yTop + 20 * k, u), 0]; },
         info: function () { return { title: 'Khí HCl', sub: 'sản phẩm nhiệt phân bay lên', lines: ['Cùng khí NH₃ bay lên vùng nguội rồi tái hợp thành khói trắng và tinh thể NH₄Cl.'] }; } });
       // Lớp NH₄Cl tái hợp kết tinh ở vùng ống nguội phía trên [tRecomb .. 1]
       env.add({ type: 'NH4Cl', x: sx, y: yTop, r: 22 * k, drag: false, jit: .2,
@@ -12489,11 +12652,11 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   add('HS-', 'HS⁻', { H: 1, S: 1 }, -1); add('SO32-', 'SO₃²⁻', { S: 1, O: 3 }, -2, { poly: 1, fp: 'SO₃' }); add('HSO3-', 'HSO₃⁻', { H: 1, S: 1, O: 3 }, -1);
   add('Ac-', 'CH₃COO⁻', { C: 2, H: 3, O: 2 }, -1, { poly: 1, fp: 'CH₃COO' });
   add('AlOH4-', '[Al(OH)₄]⁻', { Al: 1, O: 4, H: 4 }, -1, { vi: 'ion aluminat' }); add('ZnOH4 2-', '[Zn(OH)₄]²⁻', { Zn: 1, O: 4, H: 4 }, -2, { vi: 'ion zincat' });
-  add('CuNH34', '[Cu(NH₃)₄]²⁺', { Cu: 1, N: 4, H: 12 }, 2, { col: '#112d9e', cn: 'xanh thẫm', vi: 'phức amoniac đồng(II)' }); add('ZnNH34', '[Zn(NH₃)₄]²⁺', { Zn: 1, N: 4, H: 12 }, 2, { vi: 'phức amoniac kẽm' });
-  add('AgNH32', '[Ag(NH₃)₂]⁺', { Ag: 1, N: 2, H: 6 }, 1, { vi: 'phức amoniac bạc' });
+  add('CuNH34', '[Cu(NH₃)₄]²⁺', { Cu: 1, N: 4, H: 12 }, 2, { col: '#112d9e', cn: 'xanh thẫm', vi: 'phức ammonia đồng(II)' }); add('ZnNH34', '[Zn(NH₃)₄]²⁺', { Zn: 1, N: 4, H: 12 }, 2, { vi: 'phức ammonia kẽm' });
+  add('AgNH32', '[Ag(NH₃)₂]⁺', { Ag: 1, N: 2, H: 6 }, 1, { vi: 'phức ammonia bạc' });
   /* phân tử trong dung dịch */
-  add('H2O', 'H₂O', { H: 2, O: 1 }, 0, { kind: 'mol', vi: 'nước' }); add('HAc', 'CH₃COOH', { C: 2, H: 4, O: 2 }, 0, { kind: 'mol', vi: 'axit axetic (axit yếu)' });
-  add('NH3aq', 'NH₃', { N: 1, H: 3 }, 0, { kind: 'mol', vi: 'amoniac (bazơ yếu)' }); add('H3PO4', 'H₃PO₄', { H: 3, P: 1, O: 4 }, 0, { kind: 'mol', vi: 'axit photphoric' });
+  add('H2O', 'H₂O', { H: 2, O: 1 }, 0, { kind: 'mol', vi: 'nước' }); add('HAc', 'CH₃COOH', { C: 2, H: 4, O: 2 }, 0, { kind: 'mol', vi: 'acid axetic (acid yếu)' });
+  add('NH3aq', 'NH₃', { N: 1, H: 3 }, 0, { kind: 'mol', vi: 'ammonia (base yếu)' }); add('H3PO4', 'H₃PO₄', { H: 3, P: 1, O: 4 }, 0, { kind: 'mol', vi: 'phosphoric acid' });
   add('I2', 'I₂', { I: 2 }, 0, { kind: 'mol', col: '#9c4a18', cn: 'nâu', vi: 'iot' });
   /* khí thoát ra (tích lũy để đếm; không nằm trong dung dịch) */
   add('g:H2', 'H₂', { H: 2 }, 0, { kind: 'gas', gas: 'H2', gc: '#ffffff', gn: 'khí không màu, không mùi, nhẹ, cháy được' });
@@ -12549,21 +12712,21 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   }
 
   /* ---------------------------- 2. THUỐC THỬ TRÊN GIÁ ---------------------------- */
-  var G = { acid: 'Axit', base: 'Bazơ', salt: 'Muối', metal: 'Kim loại', solid: 'Chất rắn', water: 'Khác', ind: 'Chỉ thị' };
+  var G = { acid: 'Acid', base: 'Base', salt: 'Muối', metal: 'Kim loại', solid: 'Chất rắn', water: 'Khác', ind: 'Chỉ thị' };
   var RG = {};
   function rg(id, vi, grp, kind, comp, hz) { RG[id] = { id: id, vi: vi, grp: grp, kind: kind, comp: comp, hz: hz || '' }; }
   rg('HCl', 'dung dịch HCl', 'acid', 'aq', { 'H+': 1, 'Cl-': 1 }, 'ăn mòn nhẹ, hơi kích ứng'); rg('H2SO4', 'dung dịch H₂SO₄ loãng', 'acid', 'aq', { 'H+': 2, 'SO42-': 1 }, 'ăn mòn');
   rg('HNO3', 'dung dịch HNO₃ loãng', 'acid', 'aq', { 'H+': 1, 'NO3-': 1 }, 'ăn mòn, oxi hóa mạnh'); rg('CH3COOH', 'dung dịch CH₃COOH', 'acid', 'aq', { 'HAc': 1 }, 'mùi giấm');
   rg('NaOH', 'dung dịch NaOH', 'base', 'aq', { 'Na+': 1, 'OH-': 1 }, 'ăn mòn da, mắt'); rg('KOH', 'dung dịch KOH', 'base', 'aq', { 'K+': 1, 'OH-': 1 }, 'ăn mòn da, mắt');
   rg('Ca(OH)2', 'nước vôi trong Ca(OH)₂', 'base', 'aq', { 'Ca2+': 1, 'OH-': 2 }, 'kiềm'); rg('Ba(OH)2', 'dung dịch Ba(OH)₂', 'base', 'aq', { 'Ba2+': 1, 'OH-': 2 }, 'kiềm, độc');
-  rg('NH3', 'dung dịch NH₃ (amoniac)', 'base', 'aq', { 'NH3aq': 1 }, 'mùi khai, kích ứng');
+  rg('NH3', 'dung dịch NH₃ (ammonia)', 'base', 'aq', { 'NH3aq': 1 }, 'mùi khai, kích ứng');
   [['NaCl', 'Na+', 1, 'Cl-', 1], ['KCl', 'K+', 1, 'Cl-', 1], ['NaNO3', 'Na+', 1, 'NO3-', 1], ['KNO3', 'K+', 1, 'NO3-', 1], ['NaBr', 'Na+', 1, 'Br-', 1], ['KI', 'K+', 1, 'I-', 1], ['Na2SO4', 'Na+', 2, 'SO42-', 1],
     ['Na2CO3', 'Na+', 2, 'CO32-', 1], ['NaHCO3', 'Na+', 1, 'HCO3-', 1], ['K2CO3', 'K+', 2, 'CO32-', 1], ['Na3PO4', 'Na+', 3, 'PO43-', 1], ['Na2S', 'Na+', 2, 'S2-', 1], ['Na2SO3', 'Na+', 2, 'SO32-', 1], ['CH3COONa', 'Na+', 1, 'Ac-', 1],
     ['NH4Cl', 'NH4+', 1, 'Cl-', 1], ['NH4NO3', 'NH4+', 1, 'NO3-', 1], ['(NH4)2SO4', 'NH4+', 2, 'SO42-', 1], ['BaCl2', 'Ba2+', 1, 'Cl-', 2], ['Ba(NO3)2', 'Ba2+', 1, 'NO3-', 2], ['CaCl2', 'Ca2+', 1, 'Cl-', 2],
     ['MgCl2', 'Mg2+', 1, 'Cl-', 2], ['MgSO4', 'Mg2+', 1, 'SO42-', 1], ['ZnSO4', 'Zn2+', 1, 'SO42-', 1], ['CuSO4', 'Cu2+', 1, 'SO42-', 1], ['CuCl2', 'Cu2+', 1, 'Cl-', 2], ['FeCl2', 'Fe2+', 1, 'Cl-', 2], ['FeSO4', 'Fe2+', 1, 'SO42-', 1],
     ['FeCl3', 'Fe3+', 1, 'Cl-', 3], ['Fe(NO3)3', 'Fe3+', 1, 'NO3-', 3], ['AlCl3', 'Al3+', 1, 'Cl-', 3], ['Al2(SO4)3', 'Al3+', 2, 'SO42-', 3], ['AgNO3', 'Ag+', 1, 'NO3-', 1], ['Pb(NO3)2', 'Pb2+', 1, 'NO3-', 2]].forEach(function (s) {
     var c = {}; c[s[1]] = s[2]; c[s[3]] = s[4]; var f = s[0].replace(/\d+/g, function (d) { return SUBD[+d]; });
-    rg(s[0], 'dung dịch ' + f, 'salt', 'aq', c, ({ AgNO3: 'làm đen da, vết bẩn', 'Pb(NO3)2': 'độc, chứa chì', 'Ba(NO3)2': 'độc', BaCl2: 'độc', Na2S: 'mùi, độc khi gặp axit', Na2SO3: 'sinh SO₂ độc khi gặp axit', CuSO4: 'có hại nếu nuốt', CuCl2: 'có hại nếu nuốt' })[s[0]] || '');
+    rg(s[0], 'dung dịch ' + f, 'salt', 'aq', c, ({ AgNO3: 'làm đen da, vết bẩn', 'Pb(NO3)2': 'độc, chứa chì', 'Ba(NO3)2': 'độc', BaCl2: 'độc', Na2S: 'mùi, độc khi gặp acid', Na2SO3: 'sinh SO₂ độc khi gặp acid', CuSO4: 'có hại nếu nuốt', CuCl2: 'có hại nếu nuốt' })[s[0]] || '');
   });
   [['Mg', 'dải/mẩu magie'], ['Al', 'lá/mẩu nhôm'], ['Zn', 'viên kẽm'], ['Fe', 'đinh sắt'], ['Cu', 'mẩu đồng'], ['Ag', 'mẩu bạc'], ['Pb', 'mẩu chì']].forEach(function (m) { var c = {}; c['s:' + m[0]] = 1; rg(m[0], m[1], 'metal', 'solid', c, m[0] === 'Pb' ? 'độc' : ''); });
   rg('CaCO3', 'đá vôi CaCO₃', 'solid', 'solid', { 's:CaCO3': 1 }); rg('CuO', 'bột đồng(II) oxit CuO', 'solid', 'solid', { 's:CuO': 1 }, 'bột mịn, tránh hít');
@@ -12604,11 +12767,11 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     var z = { Cu: 2, Ag: 1, Fe: 3, Al: 3, Zn: 2, Mg: 2, Pb: 2 }[m], cat = { Cu: 'Cu2+', Ag: 'Ag+', Fe: 'Fe3+', Al: 'Al3+', Zn: 'Zn2+', Mg: 'Mg2+', Pb: 'Pb2+' }[m];
     /* 3M + 4z H⁺ + z NO₃⁻ → 3M^z+ + z NO + 2z H₂O  (e: 3z) – rút gọn theo ƯCLN(3, z) */
     var g = gcd(3, z), cM = 3 / g, cN = z / g, re = {}, pr = {}; re['s:' + m] = cM; re['H+'] = 4 * cN; re['NO3-'] = cN; pr[cat] = cM; pr['g:NO'] = cN; pr['H2O'] = 2 * cN;
-    rule('hno3:' + m, 'redox', re, pr, (m === 'Cu' || m === 'Ag' || m === 'Fe') ? { needs: ['H+', 'NO3-'] } : { needs: ['H+', 'NO3-'], hint: m + ' + HNO₃ loãng: sản phẩm khử còn phụ thuộc nồng độ axit (NO, N₂O, NH₄NO₃…); mô hình chỉ tính NO' });
+    rule('hno3:' + m, 'redox', re, pr, (m === 'Cu' || m === 'Ag' || m === 'Fe') ? { needs: ['H+', 'NO3-'] } : { needs: ['H+', 'NO3-'], hint: m + ' + HNO₃ loãng: sản phẩm khử còn phụ thuộc nồng độ acid (NO, N₂O, NH₄NO₃…); mô hình chỉ tính NO' });
   });
   ['Mg', 'Al', 'Zn', 'Fe'].forEach(function (m) { var z = ZZ[m], re = {}, pr = {}; re['s:' + m] = 1; re['H+'] = z; pr[CAT[m]] = 1; pr['g:H2'] = z / 2; rule('h:' + m, 'redox', re, pr, { noNO3: 1 }); });
-  rule('al-oh', 'redox', { 's:Al': 1, 'OH-': 1, 'H2O': 3 }, { 'AlOH4-': 1, 'g:H2': 1.5 }, { hint: 'Al tan trong dung dịch bazơ mạnh (nhôm có tính lưỡng tính)' });
-  rule('zn-oh', 'redox', { 's:Zn': 1, 'OH-': 2, 'H2O': 2 }, { 'ZnOH4 2-': 1, 'g:H2': 1 }, { heat: 'need', hint: 'Zn tan trong dung dịch bazơ mạnh khi đun nóng' });
+  rule('al-oh', 'redox', { 's:Al': 1, 'OH-': 1, 'H2O': 3 }, { 'AlOH4-': 1, 'g:H2': 1.5 }, { hint: 'Al tan trong dung dịch base mạnh (aluminium có tính lưỡng tính)' });
+  rule('zn-oh', 'redox', { 's:Zn': 1, 'OH-': 2, 'H2O': 2 }, { 'ZnOH4 2-': 1, 'g:H2': 1 }, { heat: 'need', hint: 'Zn tan trong dung dịch base mạnh khi đun nóng' });
   /* 3.4 oxi hóa – khử giữa ion */
   rule('fe3-i', 'redox', { 'Fe3+': 2, 'I-': 2 }, { 'Fe2+': 2, 'I2': 1 }); rule('cu-i', 'redox', { 'Cu2+': 2, 'I-': 4 }, { 's:CuI': 2, 'I2': 1 });
   rule('fe3-s', 'redox', { 'Fe3+': 2, 'S2-': 1 }, { 'Fe2+': 2, 's:S': 1 });
@@ -12623,12 +12786,12 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   /* 3.5 NH₄⁺ + OH⁻; NH₃ nguồn OH⁻ làm kết tủa hiđroxit */
   rule('nh4-oh', 'weak', { 'NH4+': 1, 'OH-': 1 }, { 'NH3aq': 1, 'H2O': 1 });
   /* 3.5b axit yếu CH₃COOH và các ion lưỡng tính/axit của axit nhiều nấc */
-  rule('hac-oh', 'neut', { 'HAc': 1, 'OH-': 1 }, { 'Ac-': 1, 'H2O': 1 }, { heat: .6, hint: 'axit yếu CH₃COOH + bazơ mạnh' });
+  rule('hac-oh', 'neut', { 'HAc': 1, 'OH-': 1 }, { 'Ac-': 1, 'H2O': 1 }, { heat: .6, hint: 'acid yếu CH₃COOH + base mạnh' });
   rule('hac-nh3', 'neut', { 'HAc': 1, 'NH3aq': 1 }, { 'Ac-': 1, 'NH4+': 1 });
-  rule('hac-hco3', 'gas', { 'HAc': 1, 'HCO3-': 1 }, { 'Ac-': 1, 'g:CO2': 1, 'H2O': 1 }, { hint: 'giấm + baking soda: axit axetic mạnh hơn axit cacbonic' });
+  rule('hac-hco3', 'gas', { 'HAc': 1, 'HCO3-': 1 }, { 'Ac-': 1, 'g:CO2': 1, 'H2O': 1 }, { hint: 'giấm + baking soda: acid axetic mạnh hơn acid cacbonic' });
   rule('hac-co3', 'weak', { 'HAc': 1, 'CO32-': 1 }, { 'Ac-': 1, 'HCO3-': 1 });
   rule('hac-caco3', 'dissolve', { 's:CaCO3': 1, 'HAc': 2 }, { 'Ca2+': 1, 'Ac-': 2, 'g:CO2': 1, 'H2O': 1 }, { hint: 'đá vôi/vỏ trứng (CaCO₃) tan trong giấm, sủi bọt CO₂' });
-  ['Mg', 'Zn', 'Fe'].forEach(function (m) { var re = {}, pr = {}; re['s:' + m] = 1; re['HAc'] = 2; pr['M2'] = 0; delete pr['M2']; pr[{ Mg: 'Mg2+', Zn: 'Zn2+', Fe: 'Fe2+' }[m]] = 1; pr['Ac-'] = 2; pr['g:H2'] = 1; rule('hac:' + m, 'redox', re, pr, { hint: m === 'Fe' ? 'Fe tan chậm trong axit yếu CH₃COOH, có H₂' : m + ' tan trong CH₃COOH (axit yếu nên chậm hơn HCl), có H₂' }); });
+  ['Mg', 'Zn', 'Fe'].forEach(function (m) { var re = {}, pr = {}; re['s:' + m] = 1; re['HAc'] = 2; pr['M2'] = 0; delete pr['M2']; pr[{ Mg: 'Mg2+', Zn: 'Zn2+', Fe: 'Fe2+' }[m]] = 1; pr['Ac-'] = 2; pr['g:H2'] = 1; rule('hac:' + m, 'redox', re, pr, { hint: m === 'Fe' ? 'Fe tan chậm trong acid yếu CH₃COOH, có H₂' : m + ' tan trong CH₃COOH (acid yếu nên chậm hơn HCl), có H₂' }); });
   rule('hco3-oh', 'weak', { 'HCO3-': 1, 'OH-': 1 }, { 'CO32-': 1, 'H2O': 1 }); rule('hs-oh', 'weak', { 'HS-': 1, 'OH-': 1 }, { 'S2-': 1, 'H2O': 1 }); rule('hso3-oh', 'weak', { 'HSO3-': 1, 'OH-': 1 }, { 'SO32-': 1, 'H2O': 1 });
   rule('h3po4-oh', 'neut', { 'H3PO4': 1, 'OH-': 3 }, { 'PO43-': 1, 'H2O': 3 }, { heat: 1, hint: 'mô hình gộp 3 nấc thành trung hòa hoàn toàn' });
   /* 3.6 kết tủa trao đổi (sinh từ bảng); thứ tự theo ưu tiên anion */
@@ -12651,9 +12814,9 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   ['Pb2+', 'Cu2+', 'Zn2+', 'Fe2+'].forEach(function (c) { ensurePrec(c, 'CO32-'); var re = { 'HCO3-': 2 }, pr = { 'g:CO2': 1, 'H2O': 1 }; re[c] = 1; pr[precId(c, 'CO32-')] = 1; rule('hco3-prec:' + c, 'prec', re, pr, { hint: 'ion kim loại + HCO₃⁻ → cacbonat kết tủa + CO₂' }); });
   ensurePrec('Ag+', 'CO32-'); rule('hco3-prec:Ag+', 'prec', { 'Ag+': 2, 'HCO3-': 2 }, { 's:Ag+|CO32-': 1, 'g:CO2': 1, 'H2O': 1 }, { hint: 'Ag⁺ + HCO₃⁻ → Ag₂CO₃↓ + CO₂' });
   /* Mg bị NH₄⁺ (axit yếu) hòa tan */
-  rule('mg-nh4', 'redox', { 's:Mg': 1, 'NH4+': 2 }, { 'Mg2+': 1, 'g:H2': 1, 'NH3aq': 2 }, { hint: 'Mg tan trong dung dịch muối amoni (NH₄⁺ có tính axit yếu), thoát H₂ và NH₃' });
-  rule('hac-cuo', 'dissolve', { 's:CuO': 1, 'HAc': 2 }, { 'Cu2+': 1, 'Ac-': 2, 'H2O': 1 }, { hint: 'CuO tan chậm trong axit axetic tạo dung dịch xanh' });
-  rule('hac-s', 'weak', { 'HAc': 1, 'S2-': 1 }, { 'Ac-': 1, 'HS-': 1 }); rule('hac-hs', 'gas', { 'HAc': 1, 'HS-': 1 }, { 'Ac-': 1, 'g:H2S': 1 }, { hint: 'axit axetic mạnh hơn H₂S nên đẩy được H₂S' }); rule('hac-so3', 'weak', { 'HAc': 1, 'SO32-': 1 }, { 'Ac-': 1, 'HSO3-': 1 });
+  rule('mg-nh4', 'redox', { 's:Mg': 1, 'NH4+': 2 }, { 'Mg2+': 1, 'g:H2': 1, 'NH3aq': 2 }, { hint: 'Mg tan trong dung dịch muối amoni (NH₄⁺ có tính acid yếu), thoát H₂ và NH₃' });
+  rule('hac-cuo', 'dissolve', { 's:CuO': 1, 'HAc': 2 }, { 'Cu2+': 1, 'Ac-': 2, 'H2O': 1 }, { hint: 'CuO tan chậm trong acid axetic tạo dung dịch xanh' });
+  rule('hac-s', 'weak', { 'HAc': 1, 'S2-': 1 }, { 'Ac-': 1, 'HS-': 1 }); rule('hac-hs', 'gas', { 'HAc': 1, 'HS-': 1 }, { 'Ac-': 1, 'g:H2S': 1 }, { hint: 'acid axetic mạnh hơn H₂S nên đẩy được H₂S' }); rule('hac-so3', 'weak', { 'HAc': 1, 'SO32-': 1 }, { 'Ac-': 1, 'HSO3-': 1 });
   /* 3.8 axit hòa tan kết tủa (H⁺ dư) */
   Object.keys(PREC).forEach(function (c) {
     Object.keys(PREC[c]).forEach(function (a) {
@@ -12669,8 +12832,8 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   rule('dis:Ag2O', 'dissolve', { 's:Ag2O': 1, 'H+': 2 }, { 'Ag+': 2, 'H2O': 1 }); rule('dis:CuO', 'dissolve', { 's:CuO': 1, 'H+': 2 }, { 'Cu2+': 1, 'H2O': 1 });
   rule('dis:CaCO3', 'dissolve', { 's:CaCO3': 1, 'H+': 2 }, { 'Ca2+': 1, 'g:CO2': 1, 'H2O': 1 }); rule('dis:Fe2O3', 'dissolve', { 's:Fe2O3': 1, 'H+': 6 }, { 'Fe3+': 2, 'H2O': 3 });
   /* 3.9 hiđroxit lưỡng tính tan trong bazơ dư; phức amoniac khi NH₃ dư */
-  rule('amph-al', 'dissolve', { 's:Al3+|OH-': 1, 'OH-': 1 }, { 'AlOH4-': 1 }, { hint: 'Al(OH)₃ lưỡng tính nên tan trong bazơ mạnh dư' });
-  rule('amph-zn', 'dissolve', { 's:Zn2+|OH-': 1, 'OH-': 2 }, { 'ZnOH4 2-': 1 }, { hint: 'Zn(OH)₂ lưỡng tính nên tan trong bazơ mạnh dư' });
+  rule('amph-al', 'dissolve', { 's:Al3+|OH-': 1, 'OH-': 1 }, { 'AlOH4-': 1 }, { hint: 'Al(OH)₃ lưỡng tính nên tan trong base mạnh dư' });
+  rule('amph-zn', 'dissolve', { 's:Zn2+|OH-': 1, 'OH-': 2 }, { 'ZnOH4 2-': 1 }, { hint: 'Zn(OH)₂ lưỡng tính nên tan trong base mạnh dư' });
   rule('znoh4-h', 'ppt', { 'ZnOH4 2-': 1, 'H+': 2 }, { 's:Zn2+|OH-': 1, 'H2O': 2 });
   rule('cx-cu', 'dissolve', { 's:Cu2+|OH-': 1, 'NH3aq': 4 }, { 'CuNH34': 1, 'OH-': 2 }, { hint: 'Cu(OH)₂ tan trong NH₃ dư tạo phức xanh thẫm' });
   rule('cx-zn', 'dissolve', { 's:Zn2+|OH-': 1, 'NH3aq': 4 }, { 'ZnNH34': 1, 'OH-': 2 }, { hint: 'Zn(OH)₂ tan trong NH₃ dư tạo phức tan' });
@@ -12678,8 +12841,8 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   rule('cx-cu-h', 'neut', { 'CuNH34': 1, 'H+': 4 }, { 'Cu2+': 1, 'NH4+': 4 }); rule('cx-zn-h', 'neut', { 'ZnNH34': 1, 'H+': 4 }, { 'Zn2+': 1, 'NH4+': 4 }); rule('cx-ag-h', 'neut', { 'AgNH32': 1, 'H+': 2 }, { 'Ag+': 1, 'NH4+': 2 });
   rule('cx-agcl', 'dissolve', { 's:Ag+|Cl-': 1, 'NH3aq': 2 }, { 'AgNH32': 1, 'Cl-': 1 }, { hint: 'AgCl tan trong NH₃ dư tạo phức [Ag(NH₃)₂]⁺' });
   ensurePrec('Ag+', 'I-'); ensurePrec('Ag+', 'S2-');
-  rule('cx-ag-i', 'prec', { 'AgNH32': 1, 'I-': 1 }, { 's:Ag+|I-': 1, 'NH3aq': 2 }, { hint: 'AgI quá ít tan nên kết tủa lại từ phức amoniac' });
-  rule('cx-ag-s', 'prec', { 'AgNH32': 2, 'S2-': 1 }, { 's:Ag+|S2-': 1, 'NH3aq': 4 }, { hint: 'Ag₂S quá ít tan nên kết tủa lại từ phức amoniac' });
+  rule('cx-ag-i', 'prec', { 'AgNH32': 1, 'I-': 1 }, { 's:Ag+|I-': 1, 'NH3aq': 2 }, { hint: 'AgI quá ít tan nên kết tủa lại từ phức ammonia' });
+  rule('cx-ag-s', 'prec', { 'AgNH32': 2, 'S2-': 1 }, { 's:Ag+|S2-': 1, 'NH3aq': 4 }, { hint: 'Ag₂S quá ít tan nên kết tủa lại từ phức ammonia' });
   /* chuyển kết tủa sang chất ít tan hơn */
   function convRule(c, a1, a2) {
     var P1 = ensurePrec(c, a1), P2 = ensurePrec(c, a2), L = P1.nc * P2.nc / gcd(P1.nc, P2.nc), re = {}, pr = {}, ca = L / P1.nc, cb = L / P2.nc;
@@ -12830,15 +12993,15 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   SB.pH = function (v) {
     var vol = Math.max(v.vol, 1), h = amt(v, 'H+') / vol, oh = (amt(v, 'OH-') + amt(v, 'AlOH4-') + amt(v, 'ZnOH4 2-') * 2) / vol, p, lab;
     if (v.vol <= EPS) return { pH: 7, label: 'chưa có dung dịch', cls: 'none' };
-    if (h > .015) { p = Math.max(.8, 1 - Math.log10(Math.min(h, 1) / .1) * 1); p = Math.max(.8, Math.min(2.3, 1 + (0.1 - Math.min(h, .1)) * 4)); lab = 'axit mạnh (còn H⁺ dư)'; return { pH: +p.toFixed(1), label: lab, cls: 'acid' }; }
-    if (oh > .015) { p = Math.min(13.5, 12 + Math.min(1.5, oh * 4)); return { pH: +p.toFixed(1), label: 'bazơ mạnh (còn OH⁻ dư)', cls: 'base' }; }
+    if (h > .015) { p = Math.max(.8, 1 - Math.log10(Math.min(h, 1) / .1) * 1); p = Math.max(.8, Math.min(2.3, 1 + (0.1 - Math.min(h, .1)) * 4)); lab = 'acid mạnh (còn H⁺ dư)'; return { pH: +p.toFixed(1), label: lab, cls: 'acid' }; }
+    if (oh > .015) { p = Math.min(13.5, 12 + Math.min(1.5, oh * 4)); return { pH: +p.toFixed(1), label: 'base mạnh (còn OH⁻ dư)', cls: 'base' }; }
     var hs = amt(v, 'HAc') / vol, nh3 = amt(v, 'NH3aq') / vol, wb = (amt(v, 'CO32-') * 11 + amt(v, 'PO43-') * 12 + amt(v, 'S2-') * 12.5 + amt(v, 'SO32-') * 9.8 + amt(v, 'Ac-') * 8.7 + amt(v, 'HCO3-') * 8.3 + amt(v, 'HS-') * 9.5) / vol;
     var wbn = (amt(v, 'CO32-') + amt(v, 'PO43-') + amt(v, 'S2-') + amt(v, 'SO32-') + amt(v, 'Ac-') + amt(v, 'HCO3-') + amt(v, 'HS-')) / vol;
     var wa = amt(v, 'NH4+') + amt(v, 'Al3+') + amt(v, 'Fe3+') + amt(v, 'Cu2+') + amt(v, 'Zn2+') + amt(v, 'Fe2+') + amt(v, 'Pb2+') + amt(v, 'Mg2+') * .2;
-    if (nh3 > .02 && !(wa > amt(v, 'NH3aq'))) return { pH: +(10.8 + Math.min(.4, nh3)).toFixed(1), label: 'bazơ yếu (NH₃)', cls: 'base' };
-    if (hs > .02) return { pH: 2.9, label: 'axit yếu (CH₃COOH)', cls: 'acid' };
-    if (wbn > .02) { var pb = wb / (wbn * vol); if (wa / vol > wbn * .8) return { pH: 7, label: 'gần trung tính', cls: 'neutral' }; return { pH: +pb.toFixed(1), label: pb > 10.5 ? 'bazơ (muối của axit yếu thủy phân)' : 'bazơ yếu (muối thủy phân)', cls: 'base' }; }
-    if (wa > .02) return { pH: amt(v, 'NH4+') > amt(v, 'Fe3+') + amt(v, 'Al3+') ? 5.3 : 3.8, label: 'axit yếu (ion kim loại/NH₄⁺ thủy phân)', cls: 'acid' };
+    if (nh3 > .02 && !(wa > amt(v, 'NH3aq'))) return { pH: +(10.8 + Math.min(.4, nh3)).toFixed(1), label: 'base yếu (NH₃)', cls: 'base' };
+    if (hs > .02) return { pH: 2.9, label: 'acid yếu (CH₃COOH)', cls: 'acid' };
+    if (wbn > .02) { var pb = wb / (wbn * vol); if (wa / vol > wbn * .8) return { pH: 7, label: 'gần trung tính', cls: 'neutral' }; return { pH: +pb.toFixed(1), label: pb > 10.5 ? 'base (muối của acid yếu thủy phân)' : 'base yếu (muối thủy phân)', cls: 'base' }; }
+    if (wa > .02) return { pH: amt(v, 'NH4+') > amt(v, 'Fe3+') + amt(v, 'Al3+') ? 5.3 : 3.8, label: 'acid yếu (ion kim loại/NH₄⁺ thủy phân)', cls: 'acid' };
     return { pH: 7, label: 'trung tính', cls: 'neutral' };
   };
   /* màu của phần giấy quỳ tím nhúng vào dung dịch theo thang độ pH */
@@ -12905,8 +13068,8 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     if (hasS('s:Cu2+|OH-') && !v.heating) t.push('Thử ĐUN ống: Cu(OH)₂ xanh → CuO đen.');
     if (hasS('s:Fe3+|OH-') && !v.heating && amt(v, 's:Fe3+|OH-') > EPS) t.push('Thử ĐUN ống: Fe(OH)₃ → Fe₂O₃ nâu đỏ.');
     if (hasS('s:Fe2+|OH-')) t.push('Thử để ống ngoài không khí: Fe(OH)₂ trắng xanh → Fe(OH)₃ nâu đỏ.');
-    if (hasS('AlOH4-') || hasS('ZnOH4 2-')) t.push('Thử nhỏ axit vào: kết tủa hiđroxit lưỡng tính xuất hiện lại rồi tan.');
-    if (hasS('s:Al3+|OH-') || hasS('s:Zn2+|OH-')) t.push('Thử thêm kiềm dư hoặc axit: hiđroxit lưỡng tính tan cả hai phía.');
+    if (hasS('AlOH4-') || hasS('ZnOH4 2-')) t.push('Thử nhỏ acid vào: kết tủa hydroxide lưỡng tính xuất hiện lại rồi tan.');
+    if (hasS('s:Al3+|OH-') || hasS('s:Zn2+|OH-')) t.push('Thử thêm kiềm dư hoặc acid: hydroxide lưỡng tính tan cả hai phía.');
     if (hasS('s:Cu2+|OH-') && !hasS('CuNH34')) t.push('Thử thêm NH₃ dư: Cu(OH)₂ tan thành phức xanh thẫm.');
     if (hasS('Fe2+') && !hasS('NO3-')) t.push('Thử nhỏ HNO₃: Fe²⁺ bị oxi hóa thành Fe³⁺ (có NO).');
     return t.slice(0, 3);
@@ -12943,14 +13106,14 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       if (e.kind === 'decomp') line = (e.hint || 'Chất rắn bị nhiệt phân') + '.';
       else if (e.kind === 'precip') { var pk = Object.keys(e.pr).filter(function (x) { return SP[x].kind === 'solid'; })[0]; var p = SP[pk]; line = pk && p ? 'Xuất hiện ' + (p.prec || pk.indexOf('Al3+|OH-') >= 0 ? 'kết tủa ' + p.cn + ' ' + p.f : p.vi + ' (' + p.cn + ') ' + p.f) + '.' : null; }
       else if (e.gas || Object.keys(e.pr).some(function (x) { return SP[x].kind === 'gas'; })) { var gk = Object.keys(e.pr).filter(function (x) { return SP[x].kind === 'gas'; })[0]; line = 'Có bọt khí ' + GASNAME[gk] + ' thoát ra – ' + SP[gk].gn + '.'; }
-      else if (e.kind === 'neut') line = e.rule === 'neut' ? 'Phản ứng trung hòa: H⁺ + OH⁻ → H₂O, hỗn hợp ấm lên (tỏa nhiệt).' : 'Axit trung hòa bazơ yếu NH₃: tạo ion NH₄⁺.';
+      else if (e.kind === 'neut') line = e.rule === 'neut' ? 'Phản ứng trung hòa: H⁺ + OH⁻ → H₂O, hỗn hợp ấm lên (tỏa nhiệt).' : 'Acid trung hòa base yếu NH₃: tạo ion NH₄⁺.';
       else if (e.kind === 'dissolve') line = e.hint ? 'Chất rắn tan dần: ' + e.hint + '.' : 'Chất rắn tan dần.';
       else if (e.kind === 'redox') line = e.hint ? e.hint + '.' : (e.rule.indexOf('disp:') === 0 || e.rule.indexOf('red-fe3') === 0 ? 'Kim loại mạnh đẩy ion kim loại yếu ra khỏi dung dịch.' : 'Phản ứng oxi hóa – khử.');
       else if (e.kind === 'weak') line = 'Tạo chất điện li yếu / ion hiđro cacbonat – không tạo khí hay kết tủa ở bước này.';
       if (line && !seen[line + e.rule]) { seen[line + e.rule] = 1; out.push({ t: 'obs', s: line, eq: e.eq, hint: e.hint, kind: e.kind, rule: e.rule }); }
     });
     if (res.diff && res.diff.newColors && res.diff.colAfter) { var cn = SB.colorName(v); if (cn) out.push({ t: 'obs', s: 'Dung dịch có màu ' + cn.split(' (')[0] + ' do ion ' + cn.split('(')[1].replace(')', '') + '.' }); }
-    if (!res.events.length && !out.some(function (x) { return x.t === 'obs'; })) out.push({ t: 'none', s: 'Không thấy phản ứng nào xảy ra trong phạm vi mô hình (trao đổi ion, axit – bazơ, kim loại + axit/muối): các ion cùng tồn tại trong dung dịch, không tạo kết tủa, khí hay chất điện li yếu.' });
+    if (!res.events.length && !out.some(function (x) { return x.t === 'obs'; })) out.push({ t: 'none', s: 'Không thấy phản ứng nào xảy ra trong phạm vi mô hình (trao đổi ion, acid – base, kim loại + acid/muối): các ion cùng tồn tại trong dung dịch, không tạo kết tủa, khí hay chất điện li yếu.' });
     (res.caveats || []).forEach(function (c) { out.push({ t: 'caveat', s: c }); });
     return out;
   };
@@ -12971,8 +13134,8 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   /* ---------------------------- 8. TIỆN ÍCH CHO GIAO DIỆN VI MÔ ---------------------------- */
   SB.clone = function (v) { return JSON.parse(JSON.stringify(v)); };
   var NM = { 'H+': 'ion hiđro (trong nước tồn tại dạng H₃O⁺)', 'Na+': 'ion natri', 'K+': 'ion kali', 'NH4+': 'ion amoni', 'Ag+': 'ion bạc', 'Ca2+': 'ion canxi', 'Ba2+': 'ion bari', 'Mg2+': 'ion magie', 'Zn2+': 'ion kẽm', 'Cu2+': 'ion đồng(II)', 'Fe2+': 'ion sắt(II)', 'Fe3+': 'ion sắt(III)', 'Al3+': 'ion nhôm', 'Pb2+': 'ion chì(II)',
-    'OH-': 'ion hiđroxit', 'Cl-': 'ion clorua', 'Br-': 'ion bromua', 'I-': 'ion iotua', 'NO3-': 'ion nitrat', 'SO42-': 'ion sunfat', 'CO32-': 'ion cacbonat', 'HCO3-': 'ion hiđrocacbonat', 'PO43-': 'ion photphat', 'S2-': 'ion sunfua', 'HS-': 'ion hiđrosunfua', 'SO32-': 'ion sunfit', 'HSO3-': 'ion hiđrosunfit', 'Ac-': 'ion axetat',
-    'AlOH4-': 'ion aluminat', 'ZnOH4 2-': 'ion zincat', 'CuNH34': 'phức [Cu(NH₃)₄]²⁺ (xanh thẫm)', 'ZnNH34': 'phức [Zn(NH₃)₄]²⁺', 'AgNH32': 'phức [Ag(NH₃)₂]⁺', 'H2O': 'phân tử nước', 'HAc': 'phân tử axit axetic', 'NH3aq': 'phân tử amoniac', 'H3PO4': 'phân tử axit photphoric', 'I2': 'phân tử iot' };
+    'OH-': 'ion hydroxide', 'Cl-': 'ion clorua', 'Br-': 'ion bromua', 'I-': 'ion iotua', 'NO3-': 'ion nitrat', 'SO42-': 'ion sunfat', 'CO32-': 'ion cacbonat', 'HCO3-': 'ion hiđrocacbonat', 'PO43-': 'ion photphat', 'S2-': 'ion sunfua', 'HS-': 'ion hiđrosunfua', 'SO32-': 'ion sunfit', 'HSO3-': 'ion hiđrosunfit', 'Ac-': 'ion axetat',
+    'AlOH4-': 'ion aluminat', 'ZnOH4 2-': 'ion zincat', 'CuNH34': 'phức [Cu(NH₃)₄]²⁺ (xanh thẫm)', 'ZnNH34': 'phức [Zn(NH₃)₄]²⁺', 'AgNH32': 'phức [Ag(NH₃)₂]⁺', 'H2O': 'phân tử nước', 'HAc': 'phân tử acid axetic', 'NH3aq': 'phân tử ammonia', 'H3PO4': 'phân tử phosphoric acid', 'I2': 'phân tử iot' };
   SB.name = function (id) { var s = SP[id]; if (!s) return id; if (NM[id]) return NM[id]; if (s.kind === 'gas') return 'khí ' + s.f; if (s.metal) return s.vi; return s.vi || s.f; };
   /* khóa của CL.mol (molecule.js) để vẽ cấu tạo từng hạt */
   var MK = { 'H+': 'H3O^+', 'Na+': 'Na^+', 'K+': 'K^+', 'NH4+': 'NH4^+', 'Ag+': 'Ag^+', 'Ca2+': 'Ca^2+', 'Ba2+': 'Ba^2+', 'Mg2+': 'Mg^2+', 'Zn2+': 'Zn^2+', 'Cu2+': 'Cu^2+', 'Fe2+': 'Fe^2+', 'Fe3+': 'Fe^3+', 'Al3+': 'Al^3+', 'Pb2+': 'Pb^2+',
@@ -13169,7 +13332,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       head.appendChild(h('span', { class: 'sbm-ph ' + ph.cls, title: 'pH gần đúng, chỉ mang tính định tính', text: vessel.vol > 1e-7 ? 'pH ≈ ' + String(ph.pH).replace('.', ',') + ' · ' + ph.label : 'chưa có dung dịch' }));
       if (vessel.heating) head.appendChild(h('span', { class: 'sbm-badge hot', text: '🔥 đang đun' }));
       if (ind.litmus) head.appendChild(h('span', { class: 'sbm-badge' }, h('span', { style: { display: 'inline-block', width: '9px', height: '9px', borderRadius: '2px', background: SB.litmusColor(vessel), marginRight: '5px', verticalAlign: '-1px', border: '1px solid rgba(0,0,0,.25)' } }), 'giấy quỳ: ' + SB.indicatorColor(vessel, 'litmus')));
-      if (ind.phenol) head.appendChild(h('span', { class: 'sbm-badge', text: 'phenolphtalein: ' + SB.indicatorColor(vessel, 'phenol') }));
+      if (ind.phenol) head.appendChild(h('span', { class: 'sbm-badge', text: 'phenolphthalein: ' + SB.indicatorColor(vessel, 'phenol') }));
       liqCol = SB.colorOf(vessel) || '#e9f4fb';
     }
     function setLegend(force) {
@@ -13507,13 +13670,13 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
   var ORDER = ['acid', 'base', 'salt', 'metal', 'solid', 'water'];
   /* các bài “thử nhanh” (đều là phản ứng giáo khoa; chạy bằng chính mô hình, không phải hoạt ảnh dựng sẵn) */
   var PRESETS_ALL = [
-    { n: 'Trung hòa NaOH + HCl (phenolphtalein)', d: 'Bazơ làm phenolphtalein hồng; axit trung hòa thì mất màu.', s: [[0, 'NaOH', 1], [0, '@phenol'], [0, 'HCl', 1]] },
+    { n: 'Trung hòa NaOH + HCl (phenolphthalein)', d: 'Base làm phenolphthalein hồng; acid trung hòa thì mất màu.', s: [[0, 'NaOH', 1], [0, '@phenol'], [0, 'HCl', 1]] },
     { n: 'BaCl₂ + Na₂SO₄ → kết tủa trắng', d: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓; thêm HCl vẫn không tan.', s: [[0, 'BaCl2', 1], [0, 'Na2SO4', 1], [0, 'HCl', 2]] },
     { n: 'Cu²⁺ + OH⁻ rồi đun', d: 'Cu(OH)₂ xanh lam; đun thì thành CuO đen.', s: [[0, 'CuSO4', 1], [0, 'NaOH', 2], [0, '@heat']] },
     { n: 'Cu(OH)₂ tan trong NH₃ dư', d: 'NH₃ ít: kết tủa xanh; NH₃ dư: phức xanh thẫm [Cu(NH₃)₄]²⁺.', s: [[1, 'CuSO4', 1], [1, 'NH3', 2], [1, 'NH3', 3]] },
-    { n: 'Al(OH)₃ lưỡng tính', d: 'Kết tủa keo tan trong NaOH dư; thêm axit thì kết tủa lại rồi tan.', s: [[0, 'AlCl3', 1], [0, 'NaOH', 3], [0, 'NaOH', 1], [0, 'HCl', 1], [0, 'HCl', 3]] },
+    { n: 'Al(OH)₃ lưỡng tính', d: 'Kết tủa keo tan trong NaOH dư; thêm acid thì kết tủa lại rồi tan.', s: [[0, 'AlCl3', 1], [0, 'NaOH', 3], [0, 'NaOH', 1], [0, 'HCl', 1], [0, 'HCl', 3]] },
     { n: 'Giấm + baking soda → CO₂', d: 'CH₃COOH + HCO₃⁻ → CH₃COO⁻ + CO₂↑ + H₂O.', s: [[0, 'NaHCO3', 1], [0, 'CH3COOH', 1]] },
-    { n: 'Kẽm + axit → H₂', d: 'Zn + 2H⁺ → Zn²⁺ + H₂↑. Đồng thì không phản ứng với HCl.', s: [[0, 'HCl', 2], [0, 'Zn', 1], [1, 'HCl', 2], [1, 'Cu', 1]] },
+    { n: 'Kẽm + acid → H₂', d: 'Zn + 2H⁺ → Zn²⁺ + H₂↑. Đồng thì không phản ứng với HCl.', s: [[0, 'HCl', 2], [0, 'Zn', 1], [1, 'HCl', 2], [1, 'Cu', 1]] },
     { n: 'Sắt + CuSO₄ → đồng', d: 'Fe + Cu²⁺ → Fe²⁺ + Cu: kim loại mạnh đẩy kim loại yếu.', s: [[0, 'CuSO4', 1], [0, 'Fe', 1]] },
     { n: 'Fe(OH)₂ trắng xanh → nâu đỏ', d: 'Fe(OH)₂ để ngoài không khí bị oxi hóa thành Fe(OH)₃.', s: [[0, 'FeSO4', 1], [0, 'NaOH', 2], [0, '@air']] },
     { n: 'AgCl tan trong NH₃, AgI thì không', d: 'AgCl + NH₃ → phức tan; thêm KI → AgI vàng kết tủa lại.', s: [[0, 'AgNO3', 1], [0, 'NaCl', 1], [0, 'NH3', 2], [0, 'KI', 1]] },
@@ -13579,14 +13742,24 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     box.appendChild(h('div', { class: 'sbx-ph' }, h('span', { html: '🔭 <b>Vĩ mô</b> – ba ống nghiệm trên giá' })));
     box.appendChild(bar); box.appendChild(wrap); if (v3) box.appendChild(v3.hint); box.appendChild(tubesEl);
     var el = h('div', { class: 'sbx', 'data-testid': 'sbx' },
-      h('div', { class: 'mode-banner sbx-banner', role: 'note' }, h('div', { class: 'mb-text', html: '<b>🎈 Phòng thí nghiệm TỰ DO.</b> Kéo thả hóa chất từ <b>Giá hóa chất bên trái</b> vào bất kỳ ống nào (hoặc bấm chọn rồi bấm “Cho vào ống…”). <b>Không có thao tác “sai” bị từ chối, không trừ điểm</b> – hệ thống tính phản ứng thật và hiển thị đồng thời <b>vĩ mô</b> và <b>vi mô</b>.' })),
-      itRow,
+      h('div', { class: 'sbx-top-bar' },
+        h('div', { class: 'tip-bar' },
+          U.tipPill({
+            icon: '💡', label: 'Hướng dẫn Tự do', title: 'Phòng thí nghiệm TỰ DO', kind: 'ok',
+            html: '<p>Kéo thả hóa chất từ <b>Giá hóa chất bên trái</b> vào bất kỳ ống nào (hoặc bấm chọn rồi bấm “Cho vào ống…”).</p><p><b>Không có thao tác “sai” bị từ chối, không trừ điểm</b> – hệ thống tính phản ứng thật và hiển thị đồng thời <b>vĩ mô</b> và <b>vi mô</b>.</p>'
+          }),
+          U.tipPill({
+            icon: '⚠️', label: 'Giới hạn mô hình', title: 'Giới hạn của mô hình (nói rõ để không hiểu nhầm)', kind: 'warn',
+            html: '<p>Chỉ áp dụng cho dung dịch nước loãng ở nhiệt độ phòng; <b>“1 phần” = một lượng chất tan như nhau (cùng số mol)</b>, không phải khối lượng hay nồng độ thật; mỗi ống chứa tối đa ' + SB.MAXP + ' phần; không tính tốc độ phản ứng; một số cân bằng yếu hoặc chất ít tan được ghi chú riêng.</p><p>Hình vi mô là <b>minh họa</b> (phóng đại cỡ 10⁸ lần, số hạt vẽ chỉ là đại diện). Thí nghiệm nguy hiểm vẫn <b>CHỈ LÀM ẢO</b>, không có hướng dẫn thao tác thật.</p>'
+          })
+        ),
+        itRow
+      ),
       h('div', { class: 'sbx-grid' }, leftBox, box, microBox),
       h('div', { class: 'sbx-amtrow' }, selEl), addRow,
       h('h5', { class: 'ops-h', text: 'Thao tác với ống đang chọn' }), toolsEl,
       h('h5', { class: 'ops-h', text: 'Thử nhanh một phản ứng (chạy bằng chính mô hình)' }), presetEl,
-      h('h5', { class: 'ops-h', text: 'Nhật ký quan sát và phương trình (mới nhất ở trên)' }), noteEl, logEl, live,
-      h('p', { class: 'muted sbx-foot', html: '<b>Giới hạn của mô hình (nói rõ để không hiểu nhầm):</b> chỉ dung dịch nước loãng ở nhiệt độ phòng; <b>“1 phần” = một lượng chất tan như nhau (cùng số mol)</b>, không phải khối lượng hay nồng độ thật; mỗi ống chứa tối đa ' + SB.MAXP + ' phần; không tính tốc độ phản ứng; một số cân bằng yếu hoặc chất ít tan được ghi chú riêng. Hình vi mô là <b>minh họa</b> (phóng đại cỡ 10⁸ lần, số hạt vẽ chỉ là đại diện). Thí nghiệm nguy hiểm vẫn <b>CHỈ LÀM ẢO</b>, không có hướng dẫn thao tác thật.' }));
+      h('h5', { class: 'ops-h', text: 'Nhật ký quan sát và phương trình (mới nhất ở trên)' }), noteEl, logEl, live);
 
     /* ====== cập nhật hiển thị ====== */
     function pushScene() {
@@ -13671,7 +13844,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       b('🫗 Rót sang ' + vn((sel + 1) % N).toLowerCase(), function () { doPourBtn(sel, (sel + 1) % N); }, { id: 'sbx-pour', tt: 'Rót một nửa dung dịch của ống này sang ống kế tiếp (có thể rót bằng cách cầm – nghiêng ống 3D)' });
       b('🌬 Để ngoài không khí', function () { doAir(sel); }, { id: 'sbx-air', tt: 'Để ống ngoài không khí một lúc (Fe(OH)₂ bị oxi hóa)' });
       b(v.ind && v.ind.litmus ? '📄 Rút giấy quỳ tím' : '📄 Thử giấy quỳ tím', function () { doInd(sel, 'litmus'); }, { id: 'sbx-litmus', pressed: !!(v.ind && v.ind.litmus), tt: 'Nhúng mẩu giấy quỳ tím vào dung dịch trong ống đang chọn để kiểm tra pH (bấm lần nữa để rút giấy ra)' });
-      b('🌸 Nhỏ phenolphtalein', function () { doInd(sel, 'phenol'); }, { id: 'sbx-phenol' });
+      b('🌸 Nhỏ phenolphthalein', function () { doInd(sel, 'phenol'); }, { id: 'sbx-phenol' });
       b('🗑 Đổ bỏ & rửa ống', function () { doEmpty(sel); }, { id: 'sbx-empty', tt: 'Đổ hết, rửa sạch ống này' });
       b('↩ Hoàn tác', function () { undo(); }, { id: 'sbx-undo', tt: 'Quay lại trước thao tác vừa rồi' });
       b('⟲ Làm lại tất cả', function () { resetAll(); }, { id: 'sbx-reset', tt: 'Dọn sạch cả ba ống' });
@@ -13755,7 +13928,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
         return;
       }
       SB.addIndicator(v, which); var c = SB.indicatorColor(v, which);
-      logEntry(vn(i) + ': nhỏ phenolphtalein', [{ t: 'obs', s: v.vol > 1e-7 ? 'Dung dịch cho phenolphtalein ' + c + ' (pH ≈ ' + String(SB.pH(v).pH).replace('.', ',') + ', ' + SB.pH(v).label + ').' : 'Ống chưa có dung dịch nên chưa thấy màu.' }], []);
+      logEntry(vn(i) + ': nhỏ phenolphthalein', [{ t: 'obs', s: v.vol > 1e-7 ? 'Dung dịch cho phenolphthalein ' + c + ' (pH ≈ ' + String(SB.pH(v).pH).replace('.', ',') + ', ' + SB.pH(v).label + ').' : 'Ống chưa có dung dịch nên chưa thấy màu.' }], []);
       pushScene(); renderTubes(); if (i === sel) micro.refresh(V[i], vn(i));
     }
     function doEmpty(i) { snap(i); SB.empty(V[i]); gasUntil[i] = 0; logEntry(vn(i) + ': đổ bỏ và rửa sạch ống', [{ t: 'note', s: 'Ngoài đời thật: đổ hóa chất vào can thu gom chất thải theo hướng dẫn của giáo viên, không đổ bừa xuống cống.' }], []); pushScene(); renderTubes(); renderTools(); if (i === sel) micro.sync(V[i], vn(i)); }
@@ -13817,7 +13990,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
             if (!pourSess[a] || res.events.length) logEntry((pourSess[a] ? '(tiếp) ' : '') + 'Rót ' + vn(a).toLowerCase() + ' sang ' + vn(b).toLowerCase(), pourLines(res, bb, b), pourSess[a] ? [] : res.tips);
             pourSess[a] = Date.now(); applyPour(a, b, res, ba, bb);
           } else if (x.into < 0) {
-            if (!pourSess[a]) { snap(a); logEntry('Chất lỏng đổ ra bàn từ ' + vn(a).toLowerCase(), [{ t: 'note', s: 'Ống mất bớt dung dịch. Ngoài đời thật: lau ngay, đeo găng, báo giáo viên (nhất là axit, bazơ).' }], []); }
+            if (!pourSess[a]) { snap(a); logEntry('Chất lỏng đổ ra bàn từ ' + vn(a).toLowerCase(), [{ t: 'note', s: 'Ống mất bớt dung dịch. Ngoài đời thật: lau ngay, đeo găng, báo giáo viên (nhất là acid, base).' }], []); }
             pourSess[a] = Date.now(); var b2 = SB.clone(V[a]); SB.spill(V[a], .10); pushScene(); renderTubes(); if (a === sel) micro.play({ before: b2, after: V[a], comp: {}, events: [], name: vn(a) });
           }
         } else if (pourSess[a] && Date.now() - pourSess[a] > 1500) delete pourSess[a];
@@ -13918,7 +14091,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     /* bài “Thử nhanh” của tab Khám phá tự do – chạy bằng chính mô hình sandbox (dung dịch nước loãng), chọn theo 5 bài của chương */
     presets: [
       { n: 'NH₄⁺ + OH⁻ → NH₃↑ (đun nhẹ)', d: 'Muối ammonium + kiềm, đun nhẹ: NH₄⁺ + OH⁻ → NH₃↑ + H₂O. Khí NH₃ mùi khai, làm xanh quỳ tím ẩm – cách nhận biết ion NH₄⁺.', s: [[0, 'NH4Cl', 1], [0, 'NaOH', 1], [0, '@heat']] },
-      { n: 'NH₃ trong nước làm phenolphtalein hồng', d: 'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻: dung dịch ammonia là bazơ yếu nên phenolphtalein hóa hồng.', s: [[0, 'NH3', 1], [0, '@phenol']] },
+      { n: 'NH₃ trong nước làm phenolphthalein hồng', d: 'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻: dung dịch ammonia là base yếu nên phenolphthalein hóa hồng.', s: [[0, 'NH3', 1], [0, '@phenol']] },
       { n: 'NH₃ + HCl → NH₄⁺ (muối ammonium)', d: 'NH₃ nhận H⁺ của acid tạo ion NH₄⁺: NH₃ + HCl → NH₄Cl.', s: [[0, 'NH3', 1], [0, 'HCl', 1]] },
       { n: 'Cu(OH)₂ tan trong NH₃ dư', d: 'NH₃ ít: kết tủa xanh Cu(OH)₂; NH₃ dư: tạo phức xanh thẫm [Cu(NH₃)₄]²⁺ (NH₃ còn là phối tử).', s: [[1, 'CuSO4', 1], [1, 'NH3', 2], [1, 'NH3', 3]] },
       { n: 'Cu + HNO₃ → NO↑ (khí hóa nâu ngoài không khí)', d: '3Cu + 8H⁺ + 2NO₃⁻ → 3Cu²⁺ + 2NO↑ + 4H₂O (mô hình HNO₃ loãng): dung dịch xanh lam của Cu²⁺; khí NO không màu, gặp O₂ hóa nâu đỏ (NO₂). Chỉ làm ảo.', s: [[0, 'HNO3', 2], [0, 'Cu', 1]] },
@@ -14469,7 +14642,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
             { id: 'c', text: 'Sulfur chỉ có tính oxi hóa.' },
             { id: 'd', text: 'Sulfur hoàn toàn trơ ở nhiệt độ cao.' }
           ], answer: 'a', explain: 'S⁰ ở mức oxi hóa trung gian nên vừa nhận e (tạo S⁻²) vừa nhường e (tạo S⁺⁴).' },
-        { id: 'HH11-NS-010-q2', type: 'mcq', prompt: 'Khí SO₂ phát thải khi đốt nhiên liệu hóa thạch chứa lưu huỳnh gây tác hại chính nào?',
+        { id: 'HH11-NS-010-q2', type: 'mcq', prompt: 'Khí SO₂ phát thải khi đốt nhiên liệu hóa thạch chứa sulfur gây tác hại chính nào?',
           options: [
             { id: 'a', text: 'Kích ứng hô hấp, ô nhiễm không khí và gây mưa acid.' },
             { id: 'b', text: 'Làm tăng độ pH của nước mưa.' },
@@ -14545,7 +14718,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
         { id: 'HH11-NS-011-q1', type: 'mcq', prompt: 'Xúc tác sử dụng cho giai đoạn 2SO₂ + O₂ ⇌ 2SO₃ trong phương pháp tiếp xúc là:',
           options: [
             { id: 'a', text: 'Vanadium(V) oxide (V₂O₅).' },
-            { id: 'b', text: 'Bột sắt (Fe).' },
+            { id: 'b', text: 'Bột iron (Fe).' },
             { id: 'c', text: 'Platinum (Pt).' },
             { id: 'd', text: 'Copper (Cu).' }
           ], answer: 'a', explain: 'Phương pháp tiếp xúc dùng xúc tác V₂O₅ ở khoảng 450 °C.' },
@@ -14656,21 +14829,21 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     },
 
     'HH11-NS-014': {
-      name: 'Sulfuric acid đặc tác dụng với đường saccharose',
-      cardBrief: 'Khảo sát tính háo nước mạnh của dung dịch H₂SO₄ đặc khi rót vào đường kính trắng (saccharose).',
+      name: 'Sulfuric acid đặc tác dụng với đường sucrose',
+      cardBrief: 'Khảo sát tính háo nước mạnh của dung dịch H₂SO₄ đặc khi rót vào đường kính trắng (sucrose).',
       eqs: [
         'C12H22O11 ->[H2SO4 đặc] 12C + 11H2O',
         'C + 2H2SO4 ->[đặc, t°] CO2↑ + 2SO2↑ + 2H2O'
       ],
       doc: {
-        chem: 'Đường saccharose (C₁₂H₂₂O₁₁) rắn màu trắng; dung dịch H₂SO₄ đặc. Sản phẩm: carbon (C), H₂O, CO₂, SO₂.',
+        chem: 'Đường sucrose (C₁₂H₂₂O₁₁) rắn màu trắng; dung dịch H₂SO₄ đặc. Sản phẩm: carbon (C), H₂O, CO₂, SO₂.',
         before: 'Đường kính trắng nằm ở đáy cốc thủy tinh chịu nhiệt.',
         during: 'Rót từ từ H₂SO₄ đặc vào: đường chuyển vàng → nâu → đen, nóng rát và phồng cao lên.',
         afterx: 'Tạo cột carbon màu đen xốp dâng cao, bốc hơi nước và khí SO₂ mùi hắc.',
         tools: 'Cốc thủy tinh chịu nhiệt, đũa thủy tinh (mô phỏng trong tủ hút).'
       },
       predict: {
-        context: 'Rót từ từ dung dịch H₂SO₄ đặc vào cốc thủy tinh chứa đường kính trắng (saccharose) ở nhiệt độ thường.',
+        context: 'Rót từ từ dung dịch H₂SO₄ đặc vào cốc thủy tinh chứa đường kính trắng (sucrose) ở nhiệt độ thường.',
         stem: 'Em dự đoán trình tự biến đổi về màu sắc, thể tích và nhiệt độ của khối đường trong cốc:',
         options: [
           { id: 'a', text: 'Đường tan tạo dung dịch trong suốt, cốc lạnh đi.' },
@@ -14809,11 +14982,22 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
     var lvlLegend = h('div', { class: 'lvl-legend' });
     [1, 2, 3, 4].filter(function (l) { return LIST.some(function (it) { return it.level === l; }); }).forEach(function (l) { lvlLegend.appendChild(h('div', { class: 'lvl-row' }, levelBadge(l), h('span', { class: 'muted', text: ' ' + L.LEVELS[l].vi }))); });
     listView.appendChild(h('div', { class: 'card' },
-      h('h2', { text: 'Thí nghiệm ảo – Chương 2. Nitrogen và sulfur (Hóa học 11)' }),
-      h('p', { class: 'muted', html: 'Gồm <b>' + LIST.length + ' thí nghiệm</b> của <b>5 bài học</b>: Nitrogen · Ammonia – Muối ammonium · Một số hợp chất của nitrogen với oxygen · Sulfur và sulfur dioxide · Sulfuric acid và muối sulfate. Mỗi thí nghiệm đi theo <b>5 bước: Dự đoán → Quan sát → Giải thích → Kết nối → Vận dụng</b>; ở bước Quan sát, em xem <b>vĩ mô và vi mô trong cùng một khung</b>, xem hạt chuyển động và tự <b>thao tác với dụng cụ, hóa chất</b>.' }),
-      h('details', { class: 'howto' }, h('summary', { text: 'Hướng dẫn an toàn và phân loại mức nguy hiểm' }),
-        h('p', { class: 'muted small', html: 'Gồm <b>thí nghiệm dạy học</b> (mức 2, thực hành có giáo viên hướng dẫn) và <b>phản ứng nguy hiểm/khó</b> (<b>CHỈ LÀM ẢO – KHÔNG LÀM THẬT</b>).' }),
-        lvlLegend),
+      h('div', { class: 'step-head-row' },
+        h('h2', { text: 'Thí nghiệm ảo – Chương 2. Nitrogen và sulfur (Hóa học 11)' }),
+        h('div', { class: 'tip-bar' },
+          U.tipPill({
+            icon: '💡', label: 'Giới thiệu', title: 'Tổng quan N–S LAB (' + LIST.length + ' thí nghiệm · 5 bài học)', kind: 'info',
+            html: '<p>Gồm <b>' + LIST.length + ' thí nghiệm</b> của <b>5 bài học</b>: Nitrogen · Ammonia – Muối ammonium · Một số hợp chất của nitrogen với oxygen · Sulfur và sulfur dioxide · Sulfuric acid và muối sulfate.</p><p>Mỗi thí nghiệm đi theo <b>5 bước: Dự đoán → Quan sát → Giải thích → Kết nối → Vận dụng</b>; ở bước Quan sát, em xem <b>vĩ mô và vi mô trong cùng một khung</b>, xem hạt chuyển động và tự <b>thao tác với dụng cụ, hóa chất</b>.</p>'
+          }),
+          U.tipPill({
+            icon: '🛡️', label: 'Phân mức an toàn', title: 'Hướng dẫn an toàn & phân loại mức nguy hiểm', kind: 'warn',
+            node: [
+              h('p', { class: 'muted small', html: 'Gồm <b>thí nghiệm dạy học</b> (mức 2, thực hành có giáo viên hướng dẫn) và <b>phản ứng nguy hiểm/khó</b> (<b>CHỈ LÀM ẢO – KHÔNG LÀM THẬT</b>).' }),
+              lvlLegend
+            ]
+          })
+        )
+      ),
       h('div', { class: 'lib-filters' }, inSearch, h('div', { class: 'lib-row' }, levelBtns), h('div', { class: 'lib-row' }, kindBtns), h('div', { class: 'lib-row' }, selLesson, selCat,
         h('button', { type: 'button', class: 'btn small', onclick: function () { filt = { grade: '', chapter: '', lesson: '', level: '', kind: '', category: '', q: '' }; inSearch.value = ''; refreshList(); } }, 'Xóa bộ lọc'))),
       count));
@@ -14837,10 +15021,21 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       detailView.innerHTML = '';
       var lv = L.LEVELS[it.level];
       detailView.appendChild(h('button', { type: 'button', class: 'btn small', onclick: closeExp }, '← Quay lại danh sách'));
+      var headTips = h('div', { class: 'tip-bar' },
+        U.tipPill({
+          icon: '🛡️', label: 'An toàn', title: 'Quy định an toàn · ' + lv.name,
+          kind: it.level >= 4 ? 'danger' : (it.level >= 2 ? 'warn' : 'ok'),
+          html: '<p>' + U.esc(lv.vi) + '</p><p><i>' + U.esc(L.format(it)) + '</i></p>'
+        }),
+        it.level >= 3 ? U.tipPill({
+          icon: '🚫', label: 'Chỉ làm ảo', title: 'CHỈ LÀM ẢO – KHÔNG LÀM THẬT',
+          kind: 'danger',
+          html: '<p>Phản ứng có hóa chất độc/nguy hiểm nên em <b>chỉ thao tác và quan sát trong mô phỏng</b>, tuyệt đối không tự làm lại ngoài đời thật.</p>'
+        }) : null
+      );
       var head = h('div', { class: 'card exp-head ' + lv.cls },
         h('div', { class: 'exp-top' }, h('span', { class: 'exp-code', text: it.code }), levelBadge(it.level), h('span', { class: 'muted', text: 'Hóa học ' + it.grade + ' · ' + it.chapter + ' · ' + lessonNo(it.lesson) + it.lesson })),
-        h('h2', { text: it.name }),
-        h('div', { class: 'safety ' + lv.cls, role: 'note', html: '<b>An toàn:</b> ' + U.esc(lv.vi) + ' <i>' + U.esc(L.format(it)) + '</i>' }));
+        h('div', { class: 'exp-title-row' }, h('h2', { text: it.name }), headTips));
       detailView.appendChild(head);
 
       var stepper = h('ol', { class: 'stepper', 'aria-label': 'Quy trình 5 bước' });
@@ -14864,11 +15059,18 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
 
     /* ---------- BƯỚC 1: DỰ ĐOÁN (gọn, bám sát YCCĐ, có câu hỏi mở đối chứng) ---------- */
     function stepPredict(body, it, pr) {
-      body.appendChild(h('h3', { text: 'Bước 1 – Dự đoán trước thí nghiệm' }));
       var pd = it.predict;
+      body.appendChild(h('div', { class: 'step-head-row' },
+        h('h3', { text: 'Bước 1 – Dự đoán trước thí nghiệm' }),
+        h('div', { class: 'tip-bar' },
+          U.tipPill({
+            icon: '💡', label: 'Hướng dẫn', title: 'Hướng dẫn Bước 1 – Dự đoán', kind: 'info',
+            text: 'Hãy phán đoán dựa trên kiến thức đã học, sau đó bấm “Khóa dự đoán” để chuyển sang thí nghiệm ảo.'
+          })
+        )
+      ));
       if (pd) {
         body.appendChild(h('p', { class: 'pred-ctx', html: '<b>Tình huống:</b> ' + U.esc(pd.context) }));
-        body.appendChild(h('p', { class: 'muted small', text: 'Hãy phán đoán dựa trên kiến thức đã học, sau đó bấm “Khóa dự đoán” để chuyển sang thí nghiệm ảo.' }));
         var err = h('div', { class: 'pred-err', role: 'alert' });
         if (pd.openStep) {
           var os = pd.openStep;
@@ -14920,7 +15122,11 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
 
     /* ---------- BƯỚC 2: QUAN SÁT (vĩ mô – vi mô – thao tác) ---------- */
     function stepObserve(body, it, pr) {
-      body.appendChild(h('h3', { text: 'Bước 2 – Quan sát' }));
+      var obsTips = h('div', { class: 'tip-bar' });
+      body.appendChild(h('div', { class: 'step-head-row' },
+        h('h3', { text: 'Bước 2 – Quan sát' }),
+        obsTips
+      ));
       var eq = it.eqs.map(L.parseEq).filter(function (e) { return e.type === 'rxn'; })[0];
       var xtra = !!(CL.microExtra && CL.microExtra.has(it.code)), plan = xtra ? null : L.particlePlan(eq);  // v11: ưu tiên cảnh vi mô đồng bộ nhiều giai đoạn với vĩ mô
       var rows = {};
@@ -14934,9 +15140,6 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
 
       var lv = L.LEVELS[it.level];
       var hasOps = CL.ops && CL.procs && CL.procs[it.code], virt = it.level >= 3;   // v4.5: mọi mức đều có thao tác; mức 3–4 chỉ làm ẢO
-      if (virt) {
-        body.appendChild(h('div', { class: 'safety ' + lv.cls, role: 'note', html: '<b class="virt-tag">🚫 CHỈ LÀM ẢO – KHÔNG LÀM THẬT:</b> phản ứng có hóa chất độc/nguy hiểm nên em chỉ thao tác và quan sát trong mô phỏng.' }));
-      }
 
       var tabs = [];
       if ((plan || xtra) && CL.sceneView && CL.scenes && CL.scenes[it.code]) tabs.push(['dual', '🔭🔬 Vĩ mô + vi mô – cùng một khung']);        // v4.6
@@ -14948,18 +15151,34 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       var host = h('div', { class: 'obs-host' });
       var extra = h('div', { class: 'obs-extra' });
       function show(id) {
-        stopSim(); state.obsTab = id; host.innerHTML = ''; extra.innerHTML = '';
+        stopSim(); state.obsTab = id; host.innerHTML = ''; extra.innerHTML = ''; obsTips.innerHTML = '';
+        if (virt) {
+          obsTips.appendChild(U.tipPill({
+            icon: '🚫', label: 'Chỉ làm ảo', title: 'CHỈ LÀM ẢO – KHÔNG LÀM THẬT', kind: 'danger',
+            html: '<p>Phản ứng có hóa chất độc/nguy hiểm nên em <b>chỉ thao tác và quan sát trong mô phỏng</b>, không tự làm lại ngoài đời thật.</p>'
+          }));
+        }
         Array.prototype.forEach.call(bar.children, function (b) { var on = b.dataset.tab === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
         ['before', 'during', 'after', 'phen'].forEach(function (k) { rows[k].classList.remove('hl'); });
         if (id === 'dual') {
-          host.appendChild(h('div', { class: 'mode-banner', role: 'note' }, h('div', { class: 'mb-text', html: '<b>Một khung hình, hai mức nhìn:</b> bên trái là <b>vĩ mô</b> (điều mắt thường thấy), bên phải là <b>vi mô</b> (các hạt tạo nên hiện tượng đó). Bấm <b>Bắt đầu</b> hoặc kéo <b>thanh thời gian</b>: hai bên chạy cùng nhau. Kéo chuột để xoay ống nghiệm trong 3D' + (hasOps ? '; muốn <b>tự tay lấy hóa chất, cho vào, nghiêng, lắc ống</b> thì chuyển sang <b>Tự thao tác</b>.' : '.') })));
+          obsTips.appendChild(U.tipPill({
+            icon: '💡', label: 'Hướng dẫn', title: 'Một khung hình, hai mức nhìn', kind: 'info',
+            html: '<p>Bên trái là <b>vĩ mô</b> (điều mắt thường thấy), bên phải là <b>vi mô</b> (các hạt tạo nên hiện tượng đó). Bấm <b>Bắt đầu</b> hoặc kéo <b>thanh thời gian</b>: hai bên chạy cùng nhau.</p><p>Kéo chuột để xoay ống nghiệm trong 3D' + (hasOps ? '; muốn <b>tự tay lấy hóa chất, cho vào, nghiêng, lắc ống</b> thì chuyển sang tab <b>Tự thao tác</b>.' : '.') + '</p>'
+          }));
+          obsTips.appendChild(U.tipPill({
+            icon: '⚠️', label: 'Lưu ý mô hình', title: 'Lưu ý về mô hình hạt minh họa', kind: 'warn',
+            text: 'Mô hình hạt là minh họa theo hệ số cân bằng (số hạt ít, không theo tỉ lệ khối lượng hay thời gian thật); các hạt luôn chuyển động nhiệt. Bấm “Xem 3D” để xoay ống nghiệm.'
+          }));
           var dl = buildDual(it, eq, plan, rows);
           host.appendChild(dl.el); simStop = dl.stop; V.api.scene = dl.sv.api; V.api.micro = dl.mic.micro;
           if (eq) extra.appendChild(h('div', { class: 'eqbox', html: L.eqHtml(eq) }));
           extra.appendChild(h('div', { class: 'table-wrap' }, tbl));
           if (it.doc.simdesc) extra.appendChild(h('p', { class: 'muted', text: 'Mô tả hiện tượng cần thể hiện: ' + String(it.doc.simdesc).replace(/\s*(2D\/)?3D\.?$/, '.') }));
         } else if (id === 'micro') {
-          host.appendChild(h('div', { class: 'warnbox', html: xtra ? '<b>Lưu ý:</b> đây là <b>mô hình vi mô minh họa định tính</b> (phóng đại cỡ 10⁸ lần; số hạt và kích thước vẽ chỉ để dễ quan sát). Mô hình không biểu diễn khối lượng, nhiệt độ hay thao tác thực tế; <b>tốc độ hoạt ảnh không phải tốc độ phản ứng thật</b>.' : '<b>Lưu ý:</b> đây là <b>mô hình số hạt theo hệ số cân bằng</b> (định lượng theo tỉ lệ mol). Mô hình không biểu diễn khối lượng, thời gian, nhiệt độ hay thao tác thực tế; <b>tốc độ hoạt ảnh không phải tốc độ phản ứng thật</b>.' }));
+          obsTips.appendChild(U.tipPill({
+            icon: '⚠️', label: 'Lưu ý mô hình', title: 'Lưu ý về mô hình vi mô', kind: 'warn',
+            html: xtra ? '<p>Đây là <b>mô hình vi mô minh họa định tính</b> (phóng đại cỡ 10⁸ lần; số hạt và kích thước vẽ chỉ để dễ quan sát). Mô hình không biểu diễn khối lượng, nhiệt độ hay thao tác thực tế; <b>tốc độ hoạt ảnh không phải tốc độ phản ứng thật</b>.</p>' : '<p>Đây là <b>mô hình số hạt theo hệ số cân bằng</b> (định lượng theo tỉ lệ mol). Mô hình không biểu diễn khối lượng, thời gian, nhiệt độ hay thao tác thực tế; <b>tốc độ hoạt ảnh không phải tốc độ phản ứng thật</b>.</p>'
+          }));
           host.appendChild(h('div', { class: 'switch-row' }, h('button', { type: 'button', class: 'btn', id: 'go-dual', onclick: function () { show(tabs.some(function (t) { return t[0] === 'dual'; }) ? 'dual' : 'ops'); } }, '🔭🔬 Về Vĩ mô + vi mô: xem hiện tượng quan sát được'), h('span', { class: 'muted', html: '<b>Vĩ mô:</b> ' + U.esc(it.phen || '') })));
           if (eq) host.appendChild(h('div', { class: 'eqbox', html: L.eqHtml(eq) }));
           if (plan) { var ps = buildParticleSim(it, eq, plan, rows, dataRow); host.appendChild(ps); V.api.micro = ps.micro; }
@@ -14995,7 +15214,7 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
       });
       var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), c0 = document.createElementNS(NS, 'circle'), l1 = document.createElementNS(NS, 'line'), l2 = document.createElementNS(NS, 'line');
       c0.setAttribute('class', 'lc'); l1.setAttribute('class', 'll'); l2.setAttribute('class', 'll'); svg.appendChild(l1); svg.appendChild(l2); svg.appendChild(c0);
-      var chip = h('span', { class: 'dual-zoom', text: '🔍 phóng đại cỡ 10⁸ lần (minh họa)' });
+      var chip = h('span', { class: 'dual-zoom', text: '🔍 ×10⁸ (minh họa)' });
       var lens = h('div', { class: 'dual-lens', 'aria-hidden': 'true' }, svg, chip), raf = 0, lastKey = '';
       function layoutLens() {
         var grid = el && el.querySelector('.dual-grid'); if (!grid) return; var g = grid.getBoundingClientRect(), mc = mic.micro.canvas;
@@ -15010,13 +15229,12 @@ main { padding: 12px clamp(8px, 1.4vw, 22px) 24px; }
         c0.setAttribute('cx', cx.toFixed(1)); c0.setAttribute('cy', cy.toFixed(1)); c0.setAttribute('r', r);
         l1.setAttribute('x1', e1[0].toFixed(1)); l1.setAttribute('y1', e1[1].toFixed(1)); l1.setAttribute('x2', bx.toFixed(1)); l1.setAttribute('y2', t0.toFixed(1));
         l2.setAttribute('x1', e2[0].toFixed(1)); l2.setAttribute('y1', e2[1].toFixed(1)); l2.setAttribute('x2', bx.toFixed(1)); l2.setAttribute('y2', t1.toFixed(1));
-        chip.style.left = Math.round(bx - 66) + 'px'; chip.style.top = Math.round((t0 + t1) / 2 - 20) + 'px';
+        chip.style.left = Math.round(bx - 75) + 'px'; chip.style.top = Math.round((t0 + t1) / 2 - 20) + 'px';
       }
       function lensLoop() { layoutLens(); raf = requestAnimationFrame(lensLoop); }
       var el = h('div', { class: 'dual-frame' },
         h('div', { class: 'dual-head' }, h('span', { class: 'dh-a', html: '🔭 <b>Vĩ mô</b> – mắt thường nhìn thấy' }), h('span', { class: 'dh-b', html: '🔬 <b>Vi mô</b> – các hạt tạo nên hiện tượng' })),
-        h('div', { class: 'dual-grid' }, h('div', { class: 'dual-macro' }, sv.el), lens, h('div', { class: 'dual-micro' }, mic)),
-        h('p', { class: 'muted dual-note', text: 'Mô hình hạt là minh họa theo hệ số cân bằng (số hạt ít, không theo tỉ lệ khối lượng hay thời gian thật); các hạt luôn chuyển động nhiệt. Bấm “Xem 3D” để xoay ống nghiệm.' }));
+        h('div', { class: 'dual-grid' }, h('div', { class: 'dual-macro' }, sv.el), lens, h('div', { class: 'dual-micro' }, mic)));
       raf = requestAnimationFrame(lensLoop);
       return { el: el, sv: sv, mic: mic, stop: function () { cancelAnimationFrame(raf); sv.stop(); mic.micro.stop(); } };
     }
